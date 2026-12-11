@@ -1962,8 +1962,6 @@ vendor/lib64/soundfx/libswgamedap.so
 vendor/lib64/soundfx/libvisualizer.so
 vendor/odm/etc/group
 vendor/odm/etc/passwd
-vendor/odm/etc/vintf/manifest_b.xml
-vendor/odm/etc/vintf/manifest_d.xml
 vendor/res/images/lcd_test_00.png
 vendor/res/images/lcd_test_01.png
 vendor/res/images/lcd_test_02.png

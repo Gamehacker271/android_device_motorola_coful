@@ -44,26 +44,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/seccomp/mediaextractor.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy \
     $(LOCAL_PATH)/configs/seccomp/mediaswcodec.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaswcodec.policy
 
-# VINTF fragments (non-AOSP-built vendor HALs)
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/android.hardware.neuralnetworks@1.3-service-mtk-gpu.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.neuralnetworks@1.3-service-mtk-gpu.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/android.hardware.usb@1.2-service-mediatek.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.usb@1.2-service-mediatek.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/android.hardware.wifi@1.0-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.wifi@1.0-service.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/fdrcontrol_1.2_manifest.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/fdrcontrol_1.2_manifest.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/gnss-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/gnss-default.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/gnss@2.1-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/gnss@2.1-service.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/lbs_hidl_service@1.0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/lbs_hidl_service@1.0.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/lights-mtk-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/lights-mtk-default.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/manifest_android.hardware.drm@1.4-service.widevine.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_android.hardware.drm@1.4-service.widevine.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/manifest_hwcomposer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_hwcomposer.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/manifest_media_c2_V1_1_dolby.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_media_c2_V1_1_dolby.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/manifest_rcs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_rcs.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/motorola.hardware.input@1.0-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/motorola.hardware.input@1.0-service.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/power-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/power-default.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/vendor.dolby.hardware.dms.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.dolby.hardware.dms.xml \
-    $(LOCAL_PATH)/configs/vintf/manifest/vibrator-mtk-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vibrator-mtk-default.xml
-
 # Misc / Power / Cgroups / Public libraries
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/misc/cgroups.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json \

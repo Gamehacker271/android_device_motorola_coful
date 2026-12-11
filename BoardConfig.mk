@@ -113,6 +113,23 @@ BUILD_BROKEN_DUP_RULES := true
 
 # VINTF / HIDL
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
+DEVICE_MANIFEST_FILE += \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.neuralnetworks@1.3-service-mtk-gpu.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.usb@1.2-service-mediatek.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.wifi@1.0-service.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/fdrcontrol_1.2_manifest.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/gnss-default.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/gnss@2.1-service.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/lbs_hidl_service@1.0.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/lights-mtk-default.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/manifest_android.hardware.drm@1.4-service.widevine.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/manifest_media_c2_V1_1_dolby.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/manifest_rcs.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/motorola.hardware.input@1.0-service.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/power-default.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/vendor.dolby.hardware.dms.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/vibrator-mtk-default.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
 
 # Recovery
