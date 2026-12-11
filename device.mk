@@ -58,9 +58,7 @@ PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 # Hardware MediaTek packages
 PRODUCT_PACKAGES += \
     create_pl_dev \
-    libmtk_bsg \
-    BesLoudness \
-    PowerOffAlarm
+    BesLoudness
 
 # Boot Control HAL (A/B)
 PRODUCT_PACKAGES += \
