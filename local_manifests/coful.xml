@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <!-- Device Tree -->
+  <!-- Device Tree & Proprietary Vendor Tree -->
   <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="lineage-20" />
+  <project name="Gamehacker271/proprietary_vendor_motorola_coful" path="vendor/motorola/coful" remote="github" revision="lineage-20" />
 
   <!-- Custom Kernel (EROFS + CONFIG_RD_LZMA + BakaSU + AnyKernel3) -->
   <project name="Gamehacker271/android_kernel_motorola_coful" path="kernel/motorola/coful" remote="github" revision="main" />

@@ -1,5 +1,10 @@
 [
   {
+    "repository": "Gamehacker271/proprietary_vendor_motorola_coful",
+    "target_path": "vendor/motorola/coful",
+    "branch": "lineage-20"
+  },
+  {
     "repository": "Gamehacker271/android_kernel_motorola_coful",
     "target_path": "kernel/motorola/coful",
     "branch": "main"

@@ -16,19 +16,14 @@ Device tree for **Motorola Moto G31** (MediaTek Helio G85 / `mt6768`, `MT6769V/C
 | GPU | ARM Mali-G52 MC2 (`ro.hardware.egl=meow`) |
 | Display | 6.4" OLED `1080x2400` @ 60Hz (`420 dpi`), punch-hole cutout |
 | Battery | `5010` mAh (`max_brightness=2047`) |
-| Boot & Partitions | Boot Header v2, Recovery-as-Boot (`32 MiB` `boot`, LZMA ramdisk), A/B Dynamic Partitions (`super` `11.0 GiB`) |
+| Boot & Partitions | Boot Header v2, Recovery-as-Boot (`32 MiB` `boot`, LZMA ramdisk), A/B Dynamic Partitions (`super` `11.0 GiB`, **100% EROFS `lz4hc,9` / 4K pcluster**) |
 | Security / TEE | Trustonic TEE (`vendor.trustonic.tee@1.1-service`), Keymaster 4.1, Gatekeeper 1.0, FBEv2 + Metadata Encryption (`md_udc`) |
 | First API Level | Android 11 (SDK 30), Stock Vendor VNDK 31 |
 
 ## How to Sync and Build (on a Linux / Cloud Build Machine)
 1. Initialize LineageOS 20 (`repo init -u https://github.com/LineageOS/android.git -b lineage-20.0 --git-lfs`).
-2. Copy `local_manifests/coful.xml` to `.repo/local_manifests/coful.xml` and run `repo sync -c -j$(nproc)`.
-3. Generate the proprietary vendor tree (`vendor/motorola/coful`) from a connected rooted Moto G31 or stock dump:
-   ```bash
-   cd device/motorola/coful
-   ./extract-files.sh
-   ```
-4. Build:
+2. Copy `local_manifests/coful.xml` to `.repo/local_manifests/coful.xml` and run `repo sync -c -j$(nproc)` (already includes [`Gamehacker271/proprietary_vendor_motorola_coful`](https://github.com/Gamehacker271/proprietary_vendor_motorola_coful), no phone connection required).
+3. Build (generates 100% EROFS logical partitions automatically):
    ```bash
    source build/envsetup.sh
    lunch lineage_coful-userdebug
