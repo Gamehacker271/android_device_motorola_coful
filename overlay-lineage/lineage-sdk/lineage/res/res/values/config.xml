@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LineageOS hardware & charging features -->
+    <bool name="config_enableShutdownWhenCharging">false</bool>
+    <bool name="config_proximityCheckOnWake">true</bool>
+</resources>

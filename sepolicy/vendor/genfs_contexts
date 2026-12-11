@@ -1,0 +1,2 @@
+# Genfs contexts for Moto G31 (coful)
+genfscon sysfs /devices/platform/mt_usb/musb-hdrc u:object_r:sysfs_usb:s0

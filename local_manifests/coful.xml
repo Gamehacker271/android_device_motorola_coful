@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Device Tree -->
+  <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="lineage-20" />
+
+  <!-- Custom Kernel (EROFS + CONFIG_RD_LZMA + BakaSU + AnyKernel3) -->
+  <project name="Gamehacker271/android_kernel_motorola_coful" path="kernel/motorola/coful" remote="github" revision="main" />
+
+  <!-- LineageOS MediaTek Hardware & Vendor SEPolicy -->
+  <project name="LineageOS/android_hardware_mediatek" path="hardware/mediatek" remote="github" revision="lineage-20" />
+  <project name="LineageOS/android_device_mediatek_sepolicy_vndr" path="device/mediatek/sepolicy_vndr" remote="github" revision="lineage-20" />
+</manifest>

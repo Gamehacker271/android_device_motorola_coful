@@ -1,0 +1,5 @@
+# Motorola / MediaTek vendor property contexts for Moto G31 (coful)
+ro.vendor.dolby.                          u:object_r:vendor_dolby_prop:s0
+persist.vendor.audio_fx.                  u:object_r:vendor_dolby_prop:s0
+ro.mot.                                   u:object_r:vendor_mot_prop:s0
+ro.vendor.mot.                            u:object_r:vendor_mot_prop:s0

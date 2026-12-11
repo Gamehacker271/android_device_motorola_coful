@@ -1,0 +1,17 @@
+[
+  {
+    "repository": "Gamehacker271/android_kernel_motorola_coful",
+    "target_path": "kernel/motorola/coful",
+    "branch": "main"
+  },
+  {
+    "repository": "LineageOS/android_hardware_mediatek",
+    "target_path": "hardware/mediatek",
+    "branch": "lineage-20"
+  },
+  {
+    "repository": "LineageOS/android_device_mediatek_sepolicy_vndr",
+    "target_path": "device/mediatek/sepolicy_vndr",
+    "branch": "lineage-20"
+  }
+]

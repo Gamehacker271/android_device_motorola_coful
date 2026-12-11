@@ -1,0 +1,80 @@
+name: Lint LineageOS 20 Device Tree (coful)
+
+on:
+  push:
+    branches:
+      - lineage-20
+  pull_request:
+    branches:
+      - lineage-20
+
+jobs:
+  lint:
+    name: Validate XMLs, Scripts, Blobs & Paths
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate bash syntax of extract-utils scripts
+        run: |
+          bash -n extract-files.sh
+          bash -n setup-makefiles.sh
+
+      - name: Validate XML files, LF line endings, copy targets, and proprietary-files.txt
+        run: |
+          python3 - <<'PY'
+          import re
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          root = Path(".")
+          xml_files = sorted(root.rglob("*.xml"))
+          assert xml_files, "No XML files found"
+          for xf in xml_files:
+              ET.parse(xf)
+          print(f"Validated {len(xml_files)} XML files cleanly.")
+
+          # Check LF endings on text files
+          crlf = []
+          for p in root.rglob("*"):
+              if ".git" in p.parts or not p.is_file():
+                  continue
+              if p.suffix in {".mk", ".bp", ".prop", ".sh", ".rc", ".xml", ".yml", ".md", ".txt", ".json", ".conf", ".te"} or p.name in {"fstab.mt6768", "fstab.enableswap", "file_contexts", "property_contexts", "genfs_contexts"}:
+                  if b"\r\n" in p.read_bytes():
+                      crlf.append(str(p))
+          assert not crlf, f"CRLF line endings found in: {crlf}"
+
+          # Check PRODUCT_COPY_FILES sources in configs_copy.mk
+          copy_mk = (root / "configs_copy.mk").read_text(encoding="utf-8")
+          copy_srcs = re.findall(r"\$\(LOCAL_PATH\)/([^:\s]+):([^\\\s]+)", copy_mk)
+          assert copy_srcs, "No PRODUCT_COPY_FILES found in configs_copy.mk"
+          copy_dests = set()
+          for src, dst in copy_srcs:
+              assert (root / src).is_file() and (root / src).stat().st_size > 0, f"Missing/empty copy source: {src}"
+              copy_dests.add(dst.replace("$(TARGET_COPY_OUT_VENDOR)/", "vendor/"))
+          print(f"Verified {len(copy_srcs)} PRODUCT_COPY_FILES sources.")
+
+          # Check BoardConfig.mk manifest & dtb files
+          for req in ("configs/vintf/manifest.xml", "configs/vintf/compatibility_matrix.xml", "prebuilt/dtb.img", "rootdir/etc/fstab.mt6768"):
+              assert (root / req).is_file() and (root / req).stat().st_size > 0, f"Missing required file: {req}"
+
+          # Check proprietary-files.txt duplicates & overlap
+          seen = set()
+          dups = []
+          overlaps = []
+          for line in (root / "proprietary-files.txt").read_text(encoding="utf-8").splitlines():
+              line = line.strip()
+              if not line or line.startswith("#"):
+                  continue
+              path_only = line.split(";")[0].split("|")[0].lstrip("-")
+              if path_only in seen:
+                  dups.append(path_only)
+              seen.add(path_only)
+              if path_only in copy_dests:
+                  overlaps.append(path_only)
+          assert not dups, f"Duplicate entries in proprietary-files.txt: {dups}"
+          assert not overlaps, f"Overlap between configs_copy.mk and proprietary-files.txt: {overlaps}"
+          print(f"Verified {len(seen)} unique entries in proprietary-files.txt with 0 overlaps.")
+          PY

@@ -1,0 +1,15 @@
+# Motorola Moto G31 (coful / cofud) vendor file contexts
+/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-focalservice    u:object_r:hal_fingerprint_default_exec:s0
+/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service-chipone u:object_r:hal_fingerprint_default_exec:s0
+/vendor/bin/hw/android\.hardware\.keymaster@4\.1-service\.trustonic             u:object_r:hal_keymaster_default_exec:s0
+/vendor/bin/hw/vendor\.trustonic\.tee@1\.1-service                             u:object_r:tee_exec:s0
+/vendor/bin/hw/vendor\.dolby\.hardware\.dms@2\.0-service                       u:object_r:hal_dms_default_exec:s0
+/vendor/bin/hw/vendor\.dolby\.media\.c2@1\.0-service                           u:object_r:mediacodec_exec:s0
+/vendor/bin/hw/motorola\.hardware\.camera\.imgtuner@1\.0-service               u:object_r:hal_camera_default_exec:s0
+/vendor/bin/hw/motorola\.hardware\.fdrcontrol@1\.2-service                     u:object_r:vendor_fdrcontrol_exec:s0
+/vendor/bin/hw/motorola\.hardware\.health@2\.0-service                         u:object_r:hal_health_default_exec:s0
+/vendor/bin/hw/motorola\.hardware\.input@1\.0-service                          u:object_r:vendor_input_exec:s0
+/vendor/bin/hw/motorola\.hardware\.sensorscalibrate@1\.0-service               u:object_r:hal_sensors_default_exec:s0
+/vendor/bin/hw/com\.motorola\.hardware\.display\.panel@1\.0-service            u:object_r:hal_graphics_composer_default_exec:s0
+/vendor/bin/mcDriverDaemon                                                     u:object_r:tee_exec:s0
+/mnt/vendor/tzapp(/.*)?                                                        u:object_r:tee_data_file:s0

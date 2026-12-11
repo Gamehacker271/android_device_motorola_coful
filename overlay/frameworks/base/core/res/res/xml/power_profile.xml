@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device name="Android">
+    <!-- Moto G31 (MT6769V/CZ Helio G85): 5010 mAh battery, 6x A55 + 2x A75 -->
+    <item name="none">0</item>
+    <item name="screen.on">85</item>
+    <item name="screen.full">280</item>
+    <item name="bluetooth.active">95</item>
+    <item name="bluetooth.on">1.2</item>
+    <item name="wifi.on">1.5</item>
+    <item name="wifi.active">120</item>
+    <item name="wifi.scan">75</item>
+    <item name="dsp.audio">25</item>
+    <item name="dsp.video">65</item>
+    <item name="camera.flashlight">160</item>
+    <item name="camera.avg">450</item>
+    <item name="gps.on">60</item>
+    <item name="radio.active">180</item>
+    <item name="radio.scanning">45</item>
+    <array name="radio.on">
+        <value>6.0</value>
+        <value>3.5</value>
+    </array>
+    <item name="modem.controller.sleep">0.5</item>
+    <item name="modem.controller.idle">2.0</item>
+    <item name="modem.controller.rx">140</item>
+    <array name="modem.controller.tx">
+        <value>120</value>
+        <value>160</value>
+        <value>220</value>
+        <value>310</value>
+        <value>420</value>
+    </array>
+    <item name="modem.controller.voltage">3850</item>
+
+    <array name="cpu.clusters.cores">
+        <value>6</value> <!-- 6x Cortex-A55 -->
+        <value>2</value> <!-- 2x Cortex-A75 -->
+    </array>
+    <array name="cpu.core_speeds.cluster0">
+        <value>500000</value>
+        <value>850000</value>
+        <value>1100000</value>
+        <value>1350000</value>
+        <value>1600000</value>
+        <value>1800000</value>
+    </array>
+    <array name="cpu.core_power.cluster0">
+        <value>32</value>
+        <value>45</value>
+        <value>58</value>
+        <value>75</value>
+        <value>98</value>
+        <value>122</value>
+    </array>
+    <array name="cpu.core_speeds.cluster1">
+        <value>850000</value>
+        <value>1150000</value>
+        <value>1450000</value>
+        <value>1750000</value>
+        <value>2000000</value>
+    </array>
+    <array name="cpu.core_power.cluster1">
+        <value>85</value>
+        <value>125</value>
+        <value>180</value>
+        <value>245</value>
+        <value>310</value>
+    </array>
+    <item name="cpu.idle">4.0</item>
+    <item name="cpu.suspend">3.5</item>
+    <item name="battery.capacity">5010</item>
+</device>
