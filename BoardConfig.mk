@@ -41,13 +41,13 @@ BOARD_BOOT_HEADER_VERSION := 2
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
-# Inline kernel build reference (requires merged coful defconfig):
-# TARGET_KERNEL_SOURCE := kernel/motorola/coful
-# TARGET_KERNEL_CONFIG := k69v1_64_k419_defconfig
-# TARGET_KERNEL_CLANG_COMPILE := true
-# TARGET_KERNEL_ADDITIONAL_FLAGS := \
-#     LLVM=1 \
-#     LLVM_IAS=1
+TARGET_FORCE_PREBUILT_KERNEL := true
+TARGET_KERNEL_SOURCE := kernel/motorola/coful
+TARGET_KERNEL_CONFIG := k69v1_64_k419_defconfig
+TARGET_KERNEL_CLANG_COMPILE := true
+TARGET_KERNEL_ADDITIONAL_FLAGS := \
+    LLVM=1 \
+    LLVM_IAS=1
 
 TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
