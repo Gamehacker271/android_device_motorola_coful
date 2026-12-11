@@ -28,8 +28,8 @@ TARGET_BOARD_PLATFORM := mt6768
 
 # Kernel & Boot Header v2 (verified against Moto G31 coful stock boot.img)
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
-# Uncomment during initial bring-up before finalizing SELinux denials:
-# BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+# Permissive during initial bring-up; remove once SELinux policies are finalized:
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_OFFSET := 0x00008000
@@ -40,12 +40,14 @@ BOARD_KERNEL_PAGESIZE := 2048
 BOARD_BOOT_HEADER_VERSION := 2
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 
-TARGET_KERNEL_SOURCE := kernel/motorola/coful
-TARGET_KERNEL_CONFIG := k69v1_64_k419_defconfig
-TARGET_KERNEL_CLANG_COMPILE := true
-TARGET_KERNEL_ADDITIONAL_FLAGS := \
-    LLVM=1 \
-    LLVM_IAS=1
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
+# Inline kernel build reference (requires merged coful defconfig):
+# TARGET_KERNEL_SOURCE := kernel/motorola/coful
+# TARGET_KERNEL_CONFIG := k69v1_64_k419_defconfig
+# TARGET_KERNEL_CLANG_COMPILE := true
+# TARGET_KERNEL_ADDITIONAL_FLAGS := \
+#     LLVM=1 \
+#     LLVM_IAS=1
 
 TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
@@ -104,8 +106,10 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 1
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
-# VNDK
+# VNDK & Build broken flags for prebuilt Android 12 vendor blobs
 BOARD_VNDK_VERSION := current
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+BUILD_BROKEN_DUP_RULES := true
 
 # VINTF / HIDL
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
