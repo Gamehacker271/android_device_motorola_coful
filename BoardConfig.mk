@@ -117,7 +117,6 @@ BUILD_BROKEN_DUP_RULES := true
 # VINTF / HIDL
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
 DEVICE_MANIFEST_FILE += \
-    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml \
     $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.neuralnetworks@1.3-service-mtk-gpu.xml \
     $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.usb@1.2-service-mediatek.xml \
     $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.wifi@1.0-service.xml \
