@@ -99,6 +99,9 @@ PRODUCT_PACKAGES += \
     init.project.rc \
     init.connectivity.rc
 
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/fstab.mt6768:$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.mt6768
+
 # Stock configs (audio, media, wifi, seccomp, vintf, misc, ueventd.rc)
 include $(LOCAL_PATH)/configs_copy.mk
 
