@@ -28,8 +28,7 @@ TARGET_BOARD_PLATFORM := mt6768
 
 # Kernel & Boot Header v2 (verified against Moto G31 coful stock boot.img)
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
-# Permissive during initial bring-up; remove once SELinux policies are finalized:
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE += ramoops.mem_address=0x4d010000 ramoops.mem_size=0x80000 ramoops.console_size=0x40000 ramoops.pmsg_size=0x20000 printk.devkmsg=on
 
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_OFFSET := 0x00008000
@@ -66,6 +65,7 @@ TARGET_NO_RECOVERY := true
 BOARD_FLASH_BLOCK_SIZE := 131072
 BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
 BOARD_DTBOIMG_PARTITION_SIZE := 8388608
+BOARD_USES_METADATA_PARTITION := true
 
 # Dynamic Partitions (A/B)
 BOARD_SUPER_PARTITION_SIZE := 11811160064
