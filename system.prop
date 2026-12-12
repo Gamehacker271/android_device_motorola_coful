@@ -12,7 +12,7 @@ debug.sf.disable_backpressure=1
 debug.sf.enable_gl_backpressure=1
 
 # Telephony / RIL / IMS
-ro.telephony.default_network=10,10
+ro.telephony.default_network=9,9
 ro.telephony.iwlan_operation_mode=AP-assisted
 
 # Audio
