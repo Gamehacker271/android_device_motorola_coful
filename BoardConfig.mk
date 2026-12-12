@@ -28,6 +28,7 @@ TARGET_BOARD_PLATFORM := mt6768
 
 # Kernel & Boot Header v2 (verified against Moto G31 coful stock boot.img)
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 BOARD_KERNEL_CMDLINE += ramoops.mem_address=0x4d010000 ramoops.mem_size=0x80000 ramoops.console_size=0x40000 ramoops.pmsg_size=0x20000 printk.devkmsg=on
 
 BOARD_KERNEL_BASE := 0x40078000
@@ -101,6 +102,9 @@ BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
 BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 1
+
+# Security patch level (required by Trustonic Keymaster 4.1 read_version_info)
+VENDOR_SECURITY_PATCH := 2023-12-01
 
 # Properties
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
