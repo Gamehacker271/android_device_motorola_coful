@@ -89,3 +89,6 @@ ro.vendor.soc.model=MT6768
 
 # Silence verbose PowerHAL per-touch logging
 persist.log.tag.libPowerHal=W
+
+# Sensors (MediaTek sub-HAL)
+ro.vendor.mtk.sensor.support=1

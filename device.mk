@@ -71,6 +71,10 @@ PRODUCT_PACKAGES += \
     android.hardware.light-V1-ndk.vendor \
     android.hardware.power-V2-ndk.vendor
 
+# Shims (Android 12 Thread::run RefBase compatibility for MTK camera HAL)
+PRODUCT_PACKAGES += \
+    libutl32
+
 # Health HAL
 PRODUCT_PACKAGES += \
     android.hardware.health@2.1-impl \
