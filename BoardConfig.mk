@@ -106,6 +106,9 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 1
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
+# Filesystem config (Motorola vendor AIDs)
+TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
+
 # VNDK & Build broken flags for prebuilt Android 12 vendor blobs
 BOARD_VNDK_VERSION := current
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true

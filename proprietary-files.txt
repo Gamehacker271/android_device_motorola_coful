@@ -1292,7 +1292,6 @@ vendor/etc/fs_config_files
 vendor/etc/fstab.mtk
 vendor/etc/fstab.mtk.zramwb
 vendor/etc/fstb.cfg
-vendor/etc/group
 vendor/etc/init/EEReport.rc
 vendor/etc/init/android.hardware.graphics.composer@2.1-service.rc
 vendor/etc/init/android.hardware.memtrack@1.0-service.rc
@@ -1350,7 +1349,6 @@ vendor/etc/motorola/tcmd/cid_template.dat
 vendor/etc/motorola/tcmd/cid_template.locked
 vendor/etc/motorola/tcmd/cid_template.unlocked
 vendor/etc/partition_permission.sh
-vendor/etc/passwd
 vendor/etc/security/cacerts/01419da9.0
 vendor/etc/security/cacerts/0d69c7e1.0
 vendor/etc/security/cacerts/10531352.0
@@ -1960,8 +1958,6 @@ vendor/lib64/soundfx/libreverbwrapper.so
 vendor/lib64/soundfx/libswdap.so
 vendor/lib64/soundfx/libswgamedap.so
 vendor/lib64/soundfx/libvisualizer.so
-vendor/odm/etc/group
-vendor/odm/etc/passwd
 vendor/res/images/lcd_test_00.png
 vendor/res/images/lcd_test_01.png
 vendor/res/images/lcd_test_02.png
