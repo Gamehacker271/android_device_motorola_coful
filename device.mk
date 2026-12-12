@@ -54,6 +54,9 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 
+# Dalvik/ART heap configuration (4 GB RAM)
+$(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
+
 # Hardware MediaTek packages
 PRODUCT_PACKAGES += \
     create_pl_dev \
