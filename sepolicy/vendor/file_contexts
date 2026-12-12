@@ -12,4 +12,13 @@
 /vendor/bin/hw/motorola\.hardware\.sensorscalibrate@1\.0-service               u:object_r:hal_sensors_default_exec:s0
 /vendor/bin/hw/com\.motorola\.hardware\.display\.panel@1\.0-service            u:object_r:hal_graphics_composer_default_exec:s0
 /vendor/bin/mcDriverDaemon                                                     u:object_r:tee_exec:s0
+/vendor/bin/init\.oem\.hw\.sh                                                    u:object_r:vendor_mmi_sh_exec:s0
+/vendor/bin/init\.mmi\.touch\.sh                                                 u:object_r:vendor_mmi_sh_exec:s0
+/vendor/bin/init\.mmi\.boot\.sh                                                  u:object_r:vendor_mmi_sh_exec:s0
+/vendor/bin/init\.mmi\.block_perm\.sh                                            u:object_r:vendor_mmi_sh_exec:s0
+/vendor/bin/init\.mmi\.usb\.sh                                                   u:object_r:vendor_mmi_sh_exec:s0
+/vendor/bin/init\.oem\.fingerprint\.overlay\.sh                                  u:object_r:vendor_mmi_sh_exec:s0
+/vendor/bin/hardware_revisions\.sh                                               u:object_r:vendor_mmi_sh_exec:s0
+/vendor/bin/EEReport                                                             u:object_r:vendor_mmi_sh_exec:s0
+/vendor/bin/mbm_spy                                                              u:object_r:vendor_mmi_sh_exec:s0
 /mnt/vendor/tzapp(/.*)?                                                        u:object_r:tee_data_file:s0

@@ -65,6 +65,12 @@ PRODUCT_PACKAGES += \
     android.hardware.boot@1.2-impl.recovery \
     android.hardware.boot@1.2-service
 
+# Frozen AIDL NDK vendor libraries required by Android 12 MTK vendor HALs
+PRODUCT_PACKAGES += \
+    android.hardware.gnss-V1-ndk.vendor \
+    android.hardware.light-V1-ndk.vendor \
+    android.hardware.power-V2-ndk.vendor
+
 # Health HAL
 PRODUCT_PACKAGES += \
     android.hardware.health@2.1-impl \

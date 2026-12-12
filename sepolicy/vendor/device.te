@@ -1,6 +1,19 @@
 # Device-specific SELinux types for Motorola Moto G31 (coful)
 type hal_dms_default_exec, exec_type, vendor_file_type, file_type;
+type hal_dms_default, domain;
+init_daemon_domain(hal_dms_default)
+
 type vendor_fdrcontrol_exec, exec_type, vendor_file_type, file_type;
+type vendor_fdrcontrol, domain;
+init_daemon_domain(vendor_fdrcontrol)
+
 type vendor_input_exec, exec_type, vendor_file_type, file_type;
+type vendor_input, domain;
+init_daemon_domain(vendor_input)
+
+type vendor_mmi_sh, domain;
+type vendor_mmi_sh_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_mmi_sh)
+
 vendor_public_prop(vendor_dolby_prop)
 vendor_public_prop(vendor_mot_prop)
