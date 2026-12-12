@@ -91,4 +91,4 @@ ro.vendor.soc.model=MT6768
 persist.log.tag.libPowerHal=W
 
 # Sensors (MediaTek sub-HAL)
-ro.vendor.mtk.sensor.support=1
+ro.vendor.mtk.sensor.support=yes

@@ -10,6 +10,7 @@ cc_library_shared {
     shared_libs: [
         "libutils",
     ],
+    ldflags: ["-Wl,-z,global"],
     compile_multilib: "both",
     vendor: true,
 }
