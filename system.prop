@@ -1,6 +1,5 @@
 # System properties for Motorola Moto G31 (coful / cofud)
-# Temporary bring-up ADB settings (restore ro.adb.secure=1 before release)
-ro.adb.secure=0
+# Temporary bring-up USB config (remove before final release)
 persist.sys.usb.config=mtp,adb
 ro.sf.lcd_density=420
 ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
