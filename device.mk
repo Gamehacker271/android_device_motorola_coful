@@ -84,7 +84,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     audio.usb.default \
     audio.r_submix.default \
-    libtinycompress
+    libtinycompress \
+    tinymix
 
 # Bluetooth Audio
 PRODUCT_PACKAGES += \

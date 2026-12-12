@@ -1035,4 +1035,21 @@ service osi /system/bin/osi
     oneshot
     #seclabel u:r:osi:s0
 
+# Bridge bootloader dualsim flag to Motorola vendor property for init.mmi.rc
+on property:ro.boot.dualsim=true
+    setprop ro.vendor.hw.dualsim true
+
+on property:ro.boot.dualsim=false
+    setprop ro.vendor.hw.dualsim false
+
+# Disable AOSP reference rild (MediaTek mtkfusionrild handles RIL)
+service vendor.ril-daemon /vendor/bin/hw/rild
+    override
+    disabled
+
+# Disable MTK PQ HIDL service (crashes on Android 13 RefBase::incStrongRequireStrong)
+service pq-2-2 /vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
+    override
+    disabled
+
 

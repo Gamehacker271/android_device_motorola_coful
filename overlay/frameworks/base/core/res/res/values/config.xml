@@ -2,14 +2,21 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Punch-hole display cutout verified from Moto G31 stock dumpsys -->
     <string name="config_mainBuiltInDisplayCutout" translatable="false">M 35,0 L -35,0 L -35,100 L 35,100 Z</string>
-    <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
+    <bool name="config_fillMainBuiltInDisplayCutout">false</bool>
+    <bool name="config_supportsRoundedCornersOnWindows">false</bool>
 
-    <!-- OLED Brightness configuration (verified from DisplayDeviceInfo / max_brightness=2047) -->
+    <!-- OLED Brightness configuration (matched to Moto G31 stock MotoFrameworkResOverlay) -->
     <bool name="config_automatic_brightness_available">true</bool>
-    <integer name="config_screenBrightnessSettingMinimum">16</integer>
-    <integer name="config_screenBrightnessSettingMaximum">2047</integer>
-    <integer name="config_screenBrightnessSettingDefault">870</integer>
-    <integer name="config_screenBrightnessDim">16</integer>
+    <bool name="config_nightDisplayAvailable">true</bool>
+    <integer name="config_screenBrightnessSettingMinimum">3</integer>
+    <integer name="config_screenBrightnessSettingMaximum">255</integer>
+    <integer name="config_screenBrightnessSettingDefault">109</integer>
+    <integer name="config_screenBrightnessDim">3</integer>
+    <integer name="config_screenBrightnessDark">3</integer>
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.007874</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.425197</item>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.007874</item>
     <bool name="config_useDevInputEventForAudioJack">true</bool>
 
     <!-- Doze / Ambient Display -->

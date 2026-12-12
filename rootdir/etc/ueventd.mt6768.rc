@@ -166,3 +166,6 @@
 # ------------------- focal fingerprint begin -------------------
 /dev/focaltech_fp         0660   system     system
 
+# FourSemi SmartPA speaker amplifier
+/dev/fs16xx               0660   audio      audio
+
