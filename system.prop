@@ -8,8 +8,11 @@ ro.surface_flinger.primary_display_orientation=ORIENTATION_0
 ro.surface_flinger.use_color_management=false
 persist.sys.sf.native_mode=1
 debug.sf.latch_unsignaled=1
+debug.sf.auto_latch_unsignaled=false
 debug.sf.disable_backpressure=1
-debug.sf.enable_gl_backpressure=1
+debug.sf.enable_gl_backpressure=0
+debug.renderengine.backend=skiagl
+debug.hwui.renderer=skiagl
 
 # Telephony / RIL / IMS
 ro.telephony.default_network=9,9
