@@ -17,3 +17,7 @@ init_daemon_domain(vendor_mmi_sh)
 
 vendor_public_prop(vendor_dolby_prop)
 vendor_public_prop(vendor_mot_prop)
+
+type vendor_fp_device, dev_type;
+type vendor_fp_data_file, file_type, data_file_type;
+vendor_internal_prop(vendor_fp_prop)

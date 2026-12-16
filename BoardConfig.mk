@@ -28,7 +28,6 @@ TARGET_BOARD_PLATFORM := mt6768
 
 # Kernel & Boot Header v2 (verified against Moto G31 coful stock boot.img)
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 BOARD_KERNEL_CMDLINE += ramoops.mem_address=0x4d010000 ramoops.mem_size=0x80000 ramoops.console_size=0x40000 ramoops.pmsg_size=0x20000 printk.devkmsg=on
 
 BOARD_KERNEL_BASE := 0x40078000

@@ -22,3 +22,6 @@
 /vendor/bin/EEReport                                                             u:object_r:vendor_mmi_sh_exec:s0
 /vendor/bin/mbm_spy                                                              u:object_r:vendor_mmi_sh_exec:s0
 /mnt/vendor/tzapp(/.*)?                                                        u:object_r:tee_data_file:s0
+/dev/fpsensor                                                                   u:object_r:vendor_fp_device:s0
+/dev/focaltech_fp                                                               u:object_r:vendor_fp_device:s0
+/data/vendor/\.fps(/.*)?                                                        u:object_r:vendor_fp_data_file:s0
