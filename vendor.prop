@@ -59,7 +59,7 @@ persist.vendor.radio.fd.off.r8.counter=50
 # Audio & Dolby
 ro.vendor.mtk_audio_tuning_tool_ver=V2.2
 ro.vendor.mtk_besloudness_support=1
-persist.vendor.audio_fx.current=none
+persist.vendor.audio_fx.current=dolby
 ro.vendor.dolby.dax.version=DAX3_3.7.1.0_r1
 ro.vendor.dolby.no_custom_profile=true
 
