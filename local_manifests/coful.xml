@@ -10,4 +10,7 @@
   <!-- LineageOS MediaTek Hardware & Vendor SEPolicy -->
   <project name="LineageOS/android_hardware_mediatek" path="hardware/mediatek" remote="github" revision="lineage-20" />
   <project name="LineageOS/android_device_mediatek_sepolicy_vndr" path="device/mediatek/sepolicy_vndr" remote="github" revision="lineage-20" />
+
+  <!-- LineageOS Motorola Hardware (MotoActions) -->
+  <project name="LineageOS/android_hardware_motorola" path="hardware/motorola" remote="github" revision="lineage-20" />
 </manifest>

@@ -105,6 +105,10 @@ PRODUCT_PACKAGES += \
     hostapd \
     libwifi-hal
 
+# Motorola Parts / Gestures
+PRODUCT_PACKAGES += \
+    MotoActions
+
 # Rootdir (fstab & init scripts)
 PRODUCT_PACKAGES += \
     fstab.mt6768 \
