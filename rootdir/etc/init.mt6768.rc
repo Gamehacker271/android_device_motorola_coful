@@ -1049,9 +1049,4 @@ service vendor.ril-daemon /vendor/bin/hw/rild
     override
     disabled
 
-# Disable MTK PQ HIDL service (crashes on Android 13 RefBase::incStrongRequireStrong)
-service pq-2-2 /vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
-    override
-    disabled
-
 
