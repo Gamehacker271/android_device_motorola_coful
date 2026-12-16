@@ -103,6 +103,7 @@ dalvik.vm.mtk-stack-trace-file=/data/anr/mtk_traces.txt
 # MediaTek Connsys kernel modules (Wi-Fi, Bluetooth, GPS, FM)
 ro.vendor.bt.platform=connac1x
 ro.vendor.fm.platform=mt6631
+persist.vendor.connsys.fm_chipid=mt6631
 ro.vendor.gps.chrdev=gps_drv
 ro.vendor.wlan.chrdev=wmt_chrdev_wifi
 ro.vendor.wlan.gen=gen4m

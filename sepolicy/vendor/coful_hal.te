@@ -65,3 +65,7 @@ allow vendor_mmi_sh vendor_data_file:file create_file_perms;
 allow vendor_mmi_sh sysfs:dir r_dir_perms;
 allow vendor_mmi_sh sysfs_devices_block:dir search;
 set_prop(vendor_mmi_sh, vendor_fp_prop)
+
+# FM Radio
+get_prop(system_app, vendor_mtk_wmt_prop)
+get_prop(system_app, vendor_mtk_default_prop)
