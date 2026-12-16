@@ -38,8 +38,8 @@ set_prop(vendor_init, vendor_mot_prop)
 set_prop(vendor_init, vendor_fp_prop)
 
 # Trustonic mobicore daemon (/mnt/vendor/tzapp)
-allow mobicore tee_data_file:dir r_dir_perms;
-allow mobicore tee_data_file:file r_file_perms;
+allow mobicore tee_data_file:dir create_dir_perms;
+allow mobicore tee_data_file:file create_file_perms;
 
 # Motorola camera imgtuner HIDL service
 add_hwservice(hal_camera_default, hal_mot_imgtuner_hwservice)
