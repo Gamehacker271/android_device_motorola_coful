@@ -102,6 +102,9 @@ ro.vendor.fm.platform=mt6631
 ro.vendor.gps.chrdev=gps_drv
 ro.vendor.wlan.chrdev=wmt_chrdev_wifi
 ro.vendor.wlan.gen=gen4m
+ro.vendor.wifi.sap.interface=ap0
+wifi.interface=wlan0
+wifi.direct.interface=p2p0
 ro.vendor.soc.manufacturer=Mediatek
 ro.vendor.soc.model=MT6768
 
