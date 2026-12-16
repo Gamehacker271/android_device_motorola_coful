@@ -1,0 +1,3 @@
+# Keylayout for virtual "double-tap" sensor (Moto G31 / FocalTech ft3519)
+# Maps KEY_F1 (scancode 59) to WAKEUP to wake the screen on double tap
+key 59    WAKEUP

@@ -104,6 +104,8 @@ on charger
 
 on property:sys.boot_completed=1
     write /proc/pl_lk "0"
+    chmod 0664 /sys/class/sensors/dt-gesture/enable
+    write /sys/class/sensors/dt-gesture/enable 1
 
 on early-fs
     write /proc/bootprof "INIT:early-fs"

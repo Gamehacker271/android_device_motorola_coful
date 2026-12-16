@@ -120,6 +120,10 @@ PRODUCT_COPY_FILES += \
 # Stock configs (audio, media, wifi, seccomp, vintf, misc, ueventd.rc)
 include $(LOCAL_PATH)/configs_copy.mk
 
+# Keylayout (Double Tap to Wake)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/keylayout/double-tap.kl:$(TARGET_COPY_OUT_SYSTEM)/usr/keylayout/double-tap.kl
+
 # Permissions (verified against Moto G31 stock /vendor/etc/permissions)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml \
