@@ -32,7 +32,10 @@
     <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.007874</item>
     <bool name="config_useDevInputEventForAudioJack">true</bool>
 
-    <!-- Doze / Ambient Display -->
+    <!-- Doze / Ambient Display / Always-On Display (AMOLED) -->
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_dozeAlwaysOnEnabled">false</bool>
+    <bool name="config_enableBurnInProtection">true</bool>
     <bool name="config_dozeAfterScreenOffByDefault">true</bool>
     <string name="config_dozeComponent">com.android.systemui/com.android.systemui.doze.DozeService</string>
     <bool name="config_enableAutoPowerModes">true</bool>
