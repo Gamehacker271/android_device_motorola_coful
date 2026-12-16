@@ -23,3 +23,4 @@
 /dev/fpsensor                                                                   u:object_r:vendor_fp_device:s0
 /dev/focaltech_fp                                                               u:object_r:vendor_fp_device:s0
 /data/vendor/\.fps(/.*)?                                                        u:object_r:vendor_fp_data_file:s0
+/data/vendor/dolby(/.*)?                                                        u:object_r:vendor_dolby_data_file:s0

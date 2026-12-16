@@ -1,3 +1,6 @@
 com.motorola.hardware.display.panel::IDisplayPanel          u:object_r:hal_mot_display_panel_hwservice:s0
 motorola.hardware.sensorscalibrate::ISensorsCalibrate       u:object_r:hal_mot_sensorscalibrate_hwservice:s0
 motorola.hardware.camera.imgtuner::IImageTuning            u:object_r:hal_mot_imgtuner_hwservice:s0
+vendor.dolby.hardware.dms::IDms                               u:object_r:hal_dms_hwservice:s0
+motorola.hardware.fdrcontrol::IFdrControl                     u:object_r:hal_mot_fdrcontrol_hwservice:s0
+motorola.hardware.input::IMotInput                            u:object_r:hal_mot_input_hwservice:s0
