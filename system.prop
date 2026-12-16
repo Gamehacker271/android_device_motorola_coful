@@ -55,3 +55,6 @@ persist.bluetooth.a2dp_offload.disabled=true
 camera.aux.packagelist=org.lineageos.aperture,com.motorola.camera3,org.codeaurora.snapcam,com.android.MGC
 ro.mtk_cam_stereo_camera_support=1
 ro.camera.cfa.packagelist=com.motorola.coresettingsext,com.motorola.camera2,com.motorola.camera3,com.motorola.actions
+
+# USB / ADB
+persist.sys.usb.config=mtp,adb
