@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Enable auxiliary cameras (Ultra Wide / Macro) -->
+    <bool name="config_enableAuxCameras">true</bool>
+
+    <!-- Ignore non-user-facing logical/depth camera IDs -->
+    <string-array name="config_ignoredAuxCameraIds" translatable="false">
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+</resources>

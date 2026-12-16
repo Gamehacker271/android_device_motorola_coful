@@ -85,6 +85,9 @@ persist.vendor.camera3.pipeline.bufnum.base.rrzo=5
 persist.vendor.camera3.pipeline.bufnum.base.lcso=5
 persist.vendor.camera3.pipeline.bufnum.base.rsso=5
 persist.vendor.camera3.pipeline.bufnum.base.fdyuv=5
+persist.vendor.camera.exposeAuxCamera=1
+vendor.camera.aux.packagelist=org.lineageos.aperture,com.motorola.camera3,org.codeaurora.snapcam,com.android.MGC
+camera.aux.packagelist=org.lineageos.aperture,com.motorola.camera3,org.codeaurora.snapcam,com.android.MGC
 
 # Vibrator & Misc
 ro.vendor.vibrator.longVibratortime=70
