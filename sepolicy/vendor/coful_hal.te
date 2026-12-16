@@ -5,6 +5,8 @@ allow hal_fingerprint_default vendor_fp_device:chr_file rw_file_perms;
 allow hal_fingerprint_default vendor_fp_data_file:dir create_dir_perms;
 allow hal_fingerprint_default vendor_fp_data_file:file create_file_perms;
 allow hal_fingerprint_default sysfs_devices_system_cpu:file w_file_perms;
+allow hal_fingerprint_default mobicore_user_device:chr_file rw_file_perms;
+allow hal_fingerprint_default uhid_device:chr_file rw_file_perms;
 set_prop(hal_fingerprint_default, vendor_fp_prop)
 
 # Sensors HAL (DT2W & Moto gestures)
@@ -46,6 +48,9 @@ add_hwservice(hal_camera_default, hal_mot_imgtuner_hwservice)
 hwbinder_use(hal_dms_default)
 hwbinder_use(vendor_fdrcontrol)
 hwbinder_use(vendor_input)
+get_prop(hal_dms_default, hwservicemanager_prop)
+get_prop(vendor_fdrcontrol, hwservicemanager_prop)
+get_prop(vendor_input, hwservicemanager_prop)
 
 # Motorola vendor init shell scripts (vendor_mmi_sh)
 allow vendor_mmi_sh vendor_shell_exec:file rx_file_perms;

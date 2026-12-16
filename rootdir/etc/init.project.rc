@@ -2,6 +2,7 @@
 
 on early-init
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules trace_mmstat.ko
+    insmod /vendor/lib/modules/fpsensor_mtk_spi.ko
 
 on init
     mkdir /mnt/media_rw/usbotg 0700 media_rw media_rw
@@ -37,6 +38,11 @@ on post-fs-data
 
     chmod 0660 /dev/spm
     chown system system /dev/spm
+
+# Fingerprint (Chipone)
+    chown system system /dev/fpsensor
+    chmod 0660 /dev/fpsensor
+    start chipone_fp_hal
 
 
 on init
