@@ -34,3 +34,29 @@ add_hwservice(hal_sensors_default, hal_mot_sensorscalibrate_hwservice)
 set_prop(vendor_init, vendor_dolby_prop)
 set_prop(vendor_init, vendor_mot_prop)
 set_prop(vendor_init, vendor_fp_prop)
+
+# Trustonic mobicore daemon (/mnt/vendor/tzapp)
+allow mobicore tee_data_file:dir r_dir_perms;
+allow mobicore tee_data_file:file r_file_perms;
+
+# Motorola camera imgtuner HIDL service
+add_hwservice(hal_camera_default, hal_mot_imgtuner_hwservice)
+
+# HWBinder access for custom Motorola/Dolby vendor daemons
+hwbinder_use(hal_dms_default)
+hwbinder_use(vendor_fdrcontrol)
+hwbinder_use(vendor_input)
+
+# Motorola vendor init shell scripts (vendor_mmi_sh)
+allow vendor_mmi_sh vendor_shell_exec:file rx_file_perms;
+allow vendor_mmi_sh vendor_toolbox_exec:file rx_file_perms;
+allow vendor_mmi_sh kmsg_device:chr_file w_file_perms;
+allow vendor_mmi_sh ccci_device:chr_file r_file_perms;
+allow vendor_mmi_sh mnt_vendor_file:dir search;
+allow vendor_mmi_sh persist_data_file:dir create_dir_perms;
+allow vendor_mmi_sh persist_data_file:file create_file_perms;
+allow vendor_mmi_sh vendor_data_file:dir create_dir_perms;
+allow vendor_mmi_sh vendor_data_file:file create_file_perms;
+allow vendor_mmi_sh sysfs:dir r_dir_perms;
+allow vendor_mmi_sh sysfs_devices_block:dir search;
+set_prop(vendor_mmi_sh, vendor_fp_prop)

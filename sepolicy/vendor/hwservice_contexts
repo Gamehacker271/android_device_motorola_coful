@@ -1,2 +1,3 @@
 com.motorola.hardware.display.panel::IDisplayPanel          u:object_r:hal_mot_display_panel_hwservice:s0
 motorola.hardware.sensorscalibrate::ISensorsCalibrate       u:object_r:hal_mot_sensorscalibrate_hwservice:s0
+motorola.hardware.camera.imgtuner::IImageTuning            u:object_r:hal_mot_imgtuner_hwservice:s0
