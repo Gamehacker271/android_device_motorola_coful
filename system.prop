@@ -50,3 +50,8 @@ bluetooth.profile.pan.panu.enabled=true
 bluetooth.profile.pbap.server.enabled=true
 bluetooth.profile.sap.server.enabled=true
 persist.bluetooth.a2dp_offload.disabled=true
+
+# Camera
+camera.aux.packagelist=org.lineageos.aperture,com.motorola.camera3,org.codeaurora.snapcam,com.android.MGC
+ro.mtk_cam_stereo_camera_support=1
+ro.camera.cfa.packagelist=com.motorola.coresettingsext,com.motorola.camera2,com.motorola.camera3,com.motorola.actions

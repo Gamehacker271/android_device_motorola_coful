@@ -1,0 +1,3 @@
+# Motorola HIDL hwservice types for Moto G31 (coful)
+type hal_mot_display_panel_hwservice, hwservice_manager_type;
+type hal_mot_sensorscalibrate_hwservice, hwservice_manager_type;

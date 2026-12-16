@@ -87,14 +87,11 @@ persist.vendor.camera3.pipeline.bufnum.base.rsso=5
 persist.vendor.camera3.pipeline.bufnum.base.fdyuv=5
 persist.vendor.camera.exposeAuxCamera=1
 vendor.camera.aux.packagelist=org.lineageos.aperture,com.motorola.camera3,org.codeaurora.snapcam,com.android.MGC
-camera.aux.packagelist=org.lineageos.aperture,com.motorola.camera3,org.codeaurora.snapcam,com.android.MGC
 ro.vendor.camera3.zsl.default=140
 ro.vendor.camera.isp.support.colorspace=0
 vendor.camera.mdp.dre.enable=0
-ro.mtk_cam_stereo_camera_support=1
 persist.vendor.camera.expose.aux=1
 persist.vendor.camera.physical.num=4
-ro.camera.cfa.packagelist=com.motorola.coresettingsext,com.motorola.camera2,com.motorola.camera3,com.motorola.actions
 
 # Vibrator & Misc
 ro.vendor.vibrator.longVibratortime=70

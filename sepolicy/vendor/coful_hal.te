@@ -25,3 +25,12 @@ allow hal_graphics_composer_default sysfs:file r_file_perms;
 allow ccci_mdinit sysfs:file r_file_perms;
 allow fuelgauged_nvram sysfs_dt_firmware_android:dir search;
 allow fuelgauged_nvram sysfs_dt_firmware_android:file r_file_perms;
+
+# Motorola Display Panel & Sensors Calibrate HIDL services
+add_hwservice(hal_graphics_composer_default, hal_mot_display_panel_hwservice)
+add_hwservice(hal_sensors_default, hal_mot_sensorscalibrate_hwservice)
+
+# Allow vendor_init to set device-specific vendor properties from /vendor/build.prop
+set_prop(vendor_init, vendor_dolby_prop)
+set_prop(vendor_init, vendor_mot_prop)
+set_prop(vendor_init, vendor_fp_prop)
