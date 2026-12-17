@@ -181,3 +181,6 @@ PRODUCT_COPY_FILES += \
 
 # Inherit proprietary vendor blobs (generated via extract-files.sh)
 $(call inherit-product-if-exists, vendor/motorola/coful/coful-vendor.mk)
+
+# Inherit optional stock Moto Camera 4 (hosted separately on GitLab)
+$(call inherit-product-if-exists, vendor/motorola/motcamera/motcamera.mk)
