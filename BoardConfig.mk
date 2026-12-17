@@ -58,7 +58,6 @@ BOARD_MKBOOTIMG_ARGS += --dtb $(TARGET_PREBUILT_DTB)
 # Ramdisk compression (required to fit kernel + recovery inside 32 MiB boot partition)
 BOARD_RAMDISK_USE_LZMA := true
 BOARD_USES_RECOVERY_AS_BOOT := true
-BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
 TARGET_NO_RECOVERY := true
 
 # Partitions
