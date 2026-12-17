@@ -68,6 +68,11 @@ PRODUCT_PACKAGES += \
     android.hardware.boot@1.2-impl.recovery \
     android.hardware.boot@1.2-service
 
+# Fastbootd
+PRODUCT_PACKAGES += \
+    android.hardware.fastboot@1.1-impl-mock \
+    fastbootd
+
 # Frozen AIDL NDK vendor libraries required by Android 12 MTK vendor HALs
 PRODUCT_PACKAGES += \
     android.hardware.gnss-V1-ndk.vendor \
