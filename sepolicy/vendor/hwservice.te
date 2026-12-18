@@ -5,3 +5,4 @@ type hal_mot_imgtuner_hwservice, hwservice_manager_type;
 type hal_dms_hwservice, hwservice_manager_type;
 type hal_mot_fdrcontrol_hwservice, hwservice_manager_type;
 type hal_mot_input_hwservice, hwservice_manager_type;
+type hal_mot_fingerprint_hwservice, hwservice_manager_type;

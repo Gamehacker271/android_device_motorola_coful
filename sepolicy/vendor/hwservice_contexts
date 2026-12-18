@@ -4,3 +4,5 @@ motorola.hardware.camera.imgtuner::IImageTuning            u:object_r:hal_mot_im
 vendor.dolby.hardware.dms::IDms                               u:object_r:hal_dms_hwservice:s0
 motorola.hardware.fdrcontrol::IFdrControl                     u:object_r:hal_mot_fdrcontrol_hwservice:s0
 motorola.hardware.input::IMotInput                            u:object_r:hal_mot_input_hwservice:s0
+com.motorola.hardware.biometric.fingerprint::IMotoFingerPrint           u:object_r:hal_mot_fingerprint_hwservice:s0
+com.motorola.hardware.biometric.fingerprint::IMotoFingerPrintSensorTest u:object_r:hal_mot_fingerprint_hwservice:s0

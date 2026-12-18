@@ -7,6 +7,8 @@ allow hal_fingerprint_default vendor_fp_data_file:file create_file_perms;
 allow hal_fingerprint_default sysfs_devices_system_cpu:file w_file_perms;
 allow hal_fingerprint_default mobicore_user_device:chr_file rw_file_perms;
 allow hal_fingerprint_default uhid_device:chr_file rw_file_perms;
+allow hal_fingerprint_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+add_hwservice(hal_fingerprint_default, hal_mot_fingerprint_hwservice)
 set_prop(hal_fingerprint_default, vendor_fp_prop)
 
 # Sensors HAL (DT2W & Moto gestures)
@@ -36,6 +38,11 @@ add_hwservice(hal_sensors_default, hal_mot_sensorscalibrate_hwservice)
 set_prop(vendor_init, vendor_dolby_prop)
 set_prop(vendor_init, vendor_mot_prop)
 set_prop(vendor_init, vendor_fp_prop)
+set_prop(vendor_init, vendor_mtk_soc_prop)
+set_prop(vendor_init, vendor_mtk_vendor_vt_prop)
+set_prop(vendor_init, vendor_mtk_vilte_prop)
+set_prop(vendor_init, vendor_mtk_wfc_prop)
+set_prop(vendor_init, vendor_mtk_wfc_serv_prop)
 
 # Trustonic mobicore daemon (/mnt/vendor/tzapp)
 allow mobicore tee_data_file:dir create_dir_perms;
@@ -63,8 +70,13 @@ allow vendor_mmi_sh persist_data_file:file create_file_perms;
 allow vendor_mmi_sh vendor_data_file:dir create_dir_perms;
 allow vendor_mmi_sh vendor_data_file:file create_file_perms;
 allow vendor_mmi_sh sysfs:dir r_dir_perms;
+allow vendor_mmi_sh sysfs:file r_file_perms;
 allow vendor_mmi_sh sysfs_devices_block:dir search;
+allow vendor_mmi_sh proc_cmdline:file r_file_perms;
+allow vendor_mmi_sh proc_version:file r_file_perms;
+allow vendor_mmi_sh rtc_device:chr_file r_file_perms;
 set_prop(vendor_mmi_sh, vendor_fp_prop)
+set_prop(vendor_mmi_sh, vendor_mtk_usb_prop)
 
 # FM Radio
 get_prop(system_app, vendor_mtk_wmt_prop)
@@ -87,3 +99,6 @@ allow platform_app hal_dms_hwservice:hwservice_manager find;
 binder_call(platform_app, hal_dms_default)
 binder_call(hal_dms_default, platform_app)
 get_prop(platform_app, vendor_dolby_prop)
+
+# Thermal
+get_prop(thermal_manager, vendor_thermal_prop)
