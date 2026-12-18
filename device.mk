@@ -112,8 +112,9 @@ PRODUCT_PACKAGES += \
     libtinycompress \
     tinymix
 
-# Bluetooth Audio (AOSP HIDL 2.1 + matched audio.bluetooth.default session)
+# Bluetooth Audio (AOSP HIDL 2.1 + matched audio.bluetooth.default session) & HAL wrapper
 PRODUCT_PACKAGES += \
+    android.hardware.bluetooth@1.1-service-mediatek \
     audio.bluetooth.default \
     android.hardware.bluetooth.audio@2.1-impl
 
