@@ -73,11 +73,18 @@ PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.1-impl-mock \
     fastbootd
 
-# Frozen AIDL NDK vendor libraries required by Android 12 MTK vendor HALs
+# Vendor libraries required by Android 12 MTK/Motorola blobs on A14 (post-VNDK deprecation)
 PRODUCT_PACKAGES += \
     android.hardware.gnss-V1-ndk.vendor \
     android.hardware.light-V1-ndk.vendor \
-    android.hardware.power-V2-ndk.vendor
+    android.hardware.power-V2-ndk.vendor \
+    android.hardware.vibrator-V2-ndk.vendor \
+    libcodec2_vndk.vendor \
+    libcurl.vendor \
+    libexpat.vendor \
+    libgatekeeper.vendor \
+    libnetutils.vendor \
+    libsqlite.vendor
 
 # Shims (Android 12 Thread::run RefBase compatibility for MTK camera HAL)
 PRODUCT_PACKAGES += \
