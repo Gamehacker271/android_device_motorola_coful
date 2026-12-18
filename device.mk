@@ -82,9 +82,12 @@ PRODUCT_PACKAGES += \
     libcamera_metadata.vendor \
     libcodec2_vndk.vendor \
     libcurl.vendor \
+    libexif.vendor \
     libexpat.vendor \
     libgatekeeper.vendor \
     libnetutils.vendor \
+    libpng.vendor \
+    libselinux.vendor \
     libsqlite.vendor \
     libstagefright_foundation-v33 \
     libwifi-system-iface.vendor
