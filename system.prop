@@ -50,6 +50,8 @@ bluetooth.profile.pan.panu.enabled=true
 bluetooth.profile.pbap.server.enabled=true
 bluetooth.profile.sap.server.enabled=true
 persist.bluetooth.a2dp_offload.disabled=true
+# MT6631 reports unsupported READ/WRITE_DEFAULT_ERRONEOUS_DATA_REPORTING (octet 18 bits 2,3)
+bluetooth.hci.disabled_commands=182,183
 
 # Camera
 camera.aux.packagelist=org.lineageos.aperture,com.motorola.camera3,org.codeaurora.snapcam,com.android.MGC

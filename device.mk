@@ -86,7 +86,8 @@ PRODUCT_PACKAGES += \
     libgatekeeper.vendor \
     libnetutils.vendor \
     libsqlite.vendor \
-    libstagefright_foundation-v33
+    libstagefright_foundation-v33 \
+    libwifi-system-iface.vendor
 
 # Shims (Android 12 Thread::run RefBase compatibility for MTK camera HAL)
 PRODUCT_PACKAGES += \
