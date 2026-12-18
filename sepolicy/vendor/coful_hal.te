@@ -77,9 +77,9 @@ add_hwservice(vendor_input, hal_mot_input_hwservice)
 allow hal_dms_default vendor_dolby_data_file:dir create_dir_perms;
 allow hal_dms_default vendor_dolby_data_file:file create_file_perms;
 allow hal_dms_default vendor_data_file:dir search;
-allow mtk_hal_audio hal_dms_hwservice:hwservice_manager find;
-binder_call(mtk_hal_audio, hal_dms_default)
-binder_call(hal_dms_default, mtk_hal_audio)
+allow hal_audio_default hal_dms_hwservice:hwservice_manager find;
+binder_call(hal_audio_default, hal_dms_default)
+binder_call(hal_dms_default, hal_audio_default)
 allow audioserver hal_dms_hwservice:hwservice_manager find;
 binder_call(audioserver, hal_dms_default)
 binder_call(hal_dms_default, audioserver)
