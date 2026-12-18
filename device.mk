@@ -79,6 +79,7 @@ PRODUCT_PACKAGES += \
     android.hardware.light-V1-ndk.vendor \
     android.hardware.power-V2-ndk.vendor \
     android.hardware.vibrator-V2-ndk.vendor \
+    libcamera_metadata.vendor \
     libcodec2_vndk.vendor \
     libcurl.vendor \
     libexpat.vendor \
