@@ -9,3 +9,17 @@ soong_namespace {
         "hardware/mediatek",
     ],
 }
+
+install_symlink {
+    name: "vulkan.mt6768_32",
+    vendor: true,
+    installed_location: "lib/hw/vulkan.mt6768.so",
+    symlink_target: "/vendor/lib/egl/libGLES_mali.so",
+}
+
+install_symlink {
+    name: "vulkan.mt6768_64",
+    vendor: true,
+    installed_location: "lib64/hw/vulkan.mt6768.so",
+    symlink_target: "/vendor/lib64/egl/libGLES_mali.so",
+}

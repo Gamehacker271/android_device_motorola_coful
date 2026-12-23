@@ -96,6 +96,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libutl32
 
+# Vulkan Mali GPU driver symlinks
+PRODUCT_PACKAGES += \
+    vulkan.mt6768_32 \
+    vulkan.mt6768_64
+
 # Health HAL
 PRODUCT_PACKAGES += \
     android.hardware.health@2.1-impl \
