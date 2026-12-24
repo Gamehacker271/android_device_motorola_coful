@@ -130,8 +130,7 @@ PRODUCT_PACKAGES += \
 # Wi-Fi & Hostapd
 PRODUCT_PACKAGES += \
     wpa_supplicant \
-    hostapd \
-    libwifi-hal
+    hostapd
 
 # Motorola Parts / Gestures
 PRODUCT_PACKAGES += \
