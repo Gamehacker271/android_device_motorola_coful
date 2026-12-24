@@ -60,3 +60,15 @@ ro.camera.cfa.packagelist=com.motorola.coresettingsext,com.motorola.camera2,com.
 
 # USB / ADB
 persist.sys.usb.config=mtp,adb
+
+# FM Radio (MT6631 / source-built libfmjni)
+ro.fm.chip=26161
+ro.fm.band=1
+ro.fm.low_band=875
+ro.fm.high_band=1080
+ro.fm.seek_space=1
+ro.fm.max_scan_num=40
+ro.fm.seek_lev=4
+ro.fm.scan_sort=0
+ro.fm.short_ana_sup=0
+ro.fm.rssi_th_l2=-296
