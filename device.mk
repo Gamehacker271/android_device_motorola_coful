@@ -137,6 +137,9 @@ PRODUCT_PACKAGES += \
     MotoActions
 
 # IMS
+PRODUCT_PACKAGES += \
+    CarrierConfigCoful
+
 PRODUCT_BOOT_JARS += \
     mediatek-common \
     mediatek-framework \
