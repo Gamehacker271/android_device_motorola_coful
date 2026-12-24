@@ -84,6 +84,9 @@ PRODUCT_PACKAGES += \
     android.hardware.power-V2-ndk.vendor \
     android.hardware.vibrator-V2-ndk.vendor \
     libcamera_metadata.vendor \
+    libcodec2_hidl@1.0.vendor \
+    libcodec2_hidl@1.1.vendor \
+    libcodec2_hidl@1.2.vendor \
     libcodec2_vndk.vendor \
     libcurl.vendor \
     libexif.vendor \
@@ -99,9 +102,12 @@ PRODUCT_PACKAGES += \
     libsysutils.vendor \
     libwifi-system-iface.vendor
 
-# Shims (Android 12 Thread::run RefBase & libbase Trim compatibility)
+# Shims (Android 12 Thread::run RefBase, libbase, & tinyxml2 v34 ABI compatibility)
 PRODUCT_PACKAGES += \
     libbs33 \
+    libtinyxml2-v34 \
+    libtinyxml3_32 \
+    libtinyxml3_64 \
     libutl32
 
 # Vulkan Mali GPU driver symlinks

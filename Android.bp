@@ -24,6 +24,20 @@ install_symlink {
     symlink_target: "/vendor/lib64/egl/libGLES_mali.so",
 }
 
+install_symlink {
+    name: "libtinyxml3_32",
+    vendor: true,
+    installed_location: "lib/libtinyxml3.so",
+    symlink_target: "/vendor/lib/libtinyxml2-v34.so",
+}
+
+install_symlink {
+    name: "libtinyxml3_64",
+    vendor: true,
+    installed_location: "lib64/libtinyxml3.so",
+    symlink_target: "/vendor/lib64/libtinyxml2-v34.so",
+}
+
 prebuilt_hidl_interfaces {
     name: "coful_prebuilt_hidl_interfaces",
     interfaces: [
