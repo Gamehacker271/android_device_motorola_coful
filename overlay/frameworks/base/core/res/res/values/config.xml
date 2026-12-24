@@ -30,6 +30,61 @@
     <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
     <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.425197</item>
     <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.007874</item>
+    <integer-array name="config_autoBrightnessLevels">
+        <item>5</item>
+        <item>10</item>
+        <item>40</item>
+        <item>100</item>
+        <item>325</item>
+        <item>1250</item>
+        <item>3500</item>
+        <item>5500</item>
+        <item>10000</item>
+        <item>20000</item>
+    </integer-array>
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>5</item>
+        <item>16</item>
+        <item>40</item>
+        <item>79</item>
+        <item>92</item>
+        <item>124</item>
+        <item>165</item>
+        <item>214</item>
+        <item>296</item>
+        <item>346</item>
+        <item>450</item>
+    </array>
+    <integer-array name="config_screenBrightnessBacklight">
+        <item>0</item>
+        <item>3</item>
+        <item>9</item>
+        <item>24</item>
+        <item>47</item>
+        <item>56</item>
+        <item>76</item>
+        <item>101</item>
+        <item>128</item>
+        <item>182</item>
+        <item>213</item>
+        <item>255</item>
+    </integer-array>
+    <array name="config_screenBrightnessNits">
+        <item>0</item>
+        <item>5</item>
+        <item>16</item>
+        <item>40</item>
+        <item>79</item>
+        <item>92</item>
+        <item>124</item>
+        <item>165</item>
+        <item>214</item>
+        <item>296</item>
+        <item>346</item>
+        <item>450</item>
+    </array>
+    <integer name="config_autoBrightnessBrighteningLightDebounce">500</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">500</integer>
     <bool name="config_useDevInputEventForAudioJack">true</bool>
 
     <!-- Doze / Ambient Display / Always-On Display (AMOLED) -->
