@@ -12,7 +12,8 @@ PRODUCT_SHIPPING_API_LEVEL := 30
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    hardware/mediatek
+    hardware/mediatek \
+    hardware/motorola
 
 # Dynamic Partitions & A/B OTA
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
