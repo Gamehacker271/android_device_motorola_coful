@@ -102,3 +102,6 @@ get_prop(platform_app, vendor_dolby_prop)
 
 # Thermal
 get_prop(thermal_manager, vendor_thermal_prop)
+
+# MediaTek chipinfo shell script (/vendor/bin/chipinfo)
+allow chipinfo vendor_shell_exec:file rx_file_perms;

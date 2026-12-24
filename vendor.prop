@@ -117,6 +117,7 @@ wifi.interface=wlan0
 wifi.direct.interface=p2p0
 ro.vendor.soc.manufacturer=Mediatek
 ro.vendor.soc.model=MT6768
+ro.vendor.soc.model_ready=1
 
 # Silence verbose PowerHAL per-touch logging
 persist.log.tag.libPowerHal=W
