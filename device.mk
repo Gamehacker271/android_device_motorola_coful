@@ -60,8 +60,7 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
 
 # Hardware MediaTek packages
 PRODUCT_PACKAGES += \
-    create_pl_dev \
-    BesLoudness
+    create_pl_dev
 
 # Boot Control HAL (A/B)
 PRODUCT_PACKAGES += \
@@ -121,9 +120,9 @@ PRODUCT_PACKAGES += \
     libtinycompress \
     tinymix
 
-# Bluetooth Audio (AOSP HIDL 2.1 + matched audio.bluetooth.default session) & HAL wrapper
+# Bluetooth Audio (AOSP HIDL 2.1 + matched audio.bluetooth.default session) & AIDL HAL
 PRODUCT_PACKAGES += \
-    android.hardware.bluetooth@1.1-service-mediatek \
+    android.hardware.bluetooth-service.mediatek \
     audio.bluetooth.default \
     android.hardware.bluetooth.audio@2.1-impl
 
