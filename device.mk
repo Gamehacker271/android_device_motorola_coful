@@ -9,6 +9,10 @@ LOCAL_PATH := device/motorola/coful
 # Shipping API level (Android 11 / SDK 30)
 PRODUCT_SHIPPING_API_LEVEL := 30
 
+# Non-GKI 4.19 kernel: disable VINTF kernel FCM check (A16 dropped 4.19 from FCM 5) and UFFD GC
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+PRODUCT_ENABLE_UFFD_GC := false
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
