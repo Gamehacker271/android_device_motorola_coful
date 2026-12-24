@@ -5,7 +5,7 @@
 
   <!-- Device Tree & Proprietary Vendor Tree -->
   <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="lineage-22.2" />
-  <project name="Gamehacker271/proprietary_vendor_motorola_coful" path="vendor/motorola/coful" remote="github" revision="lineage-21" />
+  <project name="Gamehacker271/proprietary_vendor_motorola_coful" path="vendor/motorola/coful" remote="github" revision="lineage-22.2" />
   <project name="Gamehacker271/vendor_motorola_motcamera" path="vendor/motorola/motcamera" remote="gitlab" revision="lineage-21" />
 
   <!-- Custom Kernel (EROFS + CONFIG_RD_LZMA + BakaSU + AnyKernel3) -->
