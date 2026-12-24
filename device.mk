@@ -94,7 +94,8 @@ PRODUCT_PACKAGES += \
     libprocessgroup.vendor \
     libselinux.vendor \
     libsqlite.vendor \
-    libstagefright_foundation-v33 \
+    libstagefright_bufferqueue_helper.vendor \
+    libstagefright_foundation-v33.vendor \
     libsysutils.vendor \
     libwifi-system-iface.vendor
 
