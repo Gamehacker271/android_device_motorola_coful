@@ -38,6 +38,13 @@ install_symlink {
     symlink_target: "/vendor/lib64/libtinyxml2-v34.so",
 }
 
+install_symlink {
+    name: "libu32_64",
+    vendor: true,
+    installed_location: "lib64/libu32.so",
+    symlink_target: "/vendor/lib64/libutl32.so",
+}
+
 prebuilt_hidl_interfaces {
     name: "coful_prebuilt_hidl_interfaces",
     interfaces: [

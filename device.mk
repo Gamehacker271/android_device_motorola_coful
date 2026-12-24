@@ -87,6 +87,7 @@ PRODUCT_PACKAGES += \
     libcodec2_hidl@1.0.vendor \
     libcodec2_hidl@1.1.vendor \
     libcodec2_hidl@1.2.vendor \
+    libcodec2_hidl_plugin \
     libcodec2_vndk.vendor \
     libcurl.vendor \
     libexif.vendor \
@@ -108,6 +109,7 @@ PRODUCT_PACKAGES += \
     libtinyxml2-v34 \
     libtinyxml3_32 \
     libtinyxml3_64 \
+    libu32_64 \
     libutl32
 
 # Vulkan Mali GPU driver symlinks
