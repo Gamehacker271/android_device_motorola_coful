@@ -23,3 +23,15 @@ install_symlink {
     installed_location: "lib64/hw/vulkan.mt6768.so",
     symlink_target: "/vendor/lib64/egl/libGLES_mali.so",
 }
+
+prebuilt_hidl_interfaces {
+    name: "coful_prebuilt_hidl_interfaces",
+    interfaces: [
+        "vendor.mediatek.hardware.apmonitor@2.0::IApmService",
+        "vendor.mediatek.hardware.atci@1.0::IAtcid",
+        "vendor.mediatek.hardware.composer_ext@1.0::IComposerExt",
+        "vendor.mediatek.hardware.dmc@1.0::IDmcService",
+        "vendor.mediatek.hardware.dmc@1.1::IDmcService",
+        "vendor.mediatek.hardware.dmc@1.2::IDmcService",
+    ],
+}
