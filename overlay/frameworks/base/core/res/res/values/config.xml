@@ -26,10 +26,10 @@
     <integer name="config_screenBrightnessSettingDefault">109</integer>
     <integer name="config_screenBrightnessDim">3</integer>
     <integer name="config_screenBrightnessDark">3</integer>
-    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.007874</item>
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.007875</item>
     <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
     <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.425197</item>
-    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.007874</item>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.007875</item>
     <integer-array name="config_autoBrightnessLevels">
         <item>5</item>
         <item>10</item>
@@ -56,7 +56,7 @@
         <item>450</item>
     </array>
     <integer-array name="config_screenBrightnessBacklight">
-        <item>0</item>
+        <item>1</item>
         <item>3</item>
         <item>9</item>
         <item>24</item>
