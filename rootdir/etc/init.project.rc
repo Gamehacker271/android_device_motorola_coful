@@ -2,7 +2,6 @@
 
 on early-init
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules trace_mmstat.ko
-    insmod /vendor/lib/modules/fpsensor_mtk_spi.ko
 
 on init
     mkdir /mnt/media_rw/usbotg 0700 media_rw media_rw
@@ -39,10 +38,13 @@ on post-fs-data
     chmod 0660 /dev/spm
     chown system system /dev/spm
 
-# Fingerprint (Chipone)
+# Fingerprint (dual-sensor: Chipone & FocalTech)
+    mkdir /data/vendor/.fps 0770 system system
+    mkdir /data/vendor/focaltech 0770 system system
     chown system system /dev/fpsensor
     chmod 0660 /dev/fpsensor
-    start chipone_fp_hal
+    chown system system /dev/focaltech_fp
+    chmod 0660 /dev/focaltech_fp
 
 
 on init
@@ -66,3 +68,26 @@ on property:sys.boot_completed=1
     write /sys/kernel/tracing/instances/mmstat/buffer_size_kb 16
     write /sys/kernel/tracing/instances/mmstat/events/mmstat/enable 1
     write /sys/kernel/tracing/instances/mmstat/tracing_on 1
+
+# Dual-sensor fingerprint bring-up (Chipone / FocalTech)
+service vendor.coful-fp-detect /vendor/bin/init.coful.fp.sh
+    class late_start
+    user root
+    group system
+    oneshot
+
+on property:vendor.hw.fingerprint.sensor=chipone
+    stop focal_hal
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/rmmod focal_fps
+    insmod /vendor/lib/modules/fpsensor_mtk_spi.ko
+    chown system system /dev/fpsensor
+    chmod 0660 /dev/fpsensor
+    start chipone_fp_hal
+
+on property:vendor.hw.fingerprint.sensor=focal
+    stop chipone_fp_hal
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/rmmod fpsensor_mtk_spi
+    insmod /vendor/lib/modules/focal_fps.ko
+    chown system system /dev/focaltech_fp
+    chmod 0660 /dev/focaltech_fp
+    start focal_hal
