@@ -16,6 +16,7 @@
 /vendor/bin/init\.mmi\.usb\.sh                                                   u:object_r:vendor_mmi_sh_exec:s0
 /vendor/bin/init\.oem\.fingerprint\.overlay\.sh                                  u:object_r:vendor_mmi_sh_exec:s0
 /vendor/bin/init\.oem\.fingerprint2\.overlay\.sh                                 u:object_r:vendor_mmi_sh_exec:s0
+/vendor/bin/init\.coful\.fp\.sh                                                  u:object_r:vendor_mmi_sh_exec:s0
 /vendor/bin/hardware_revisions\.sh                                               u:object_r:vendor_mmi_sh_exec:s0
 /vendor/bin/EEReport                                                             u:object_r:vendor_mmi_sh_exec:s0
 /vendor/bin/mbm_spy                                                              u:object_r:vendor_mmi_sh_exec:s0
@@ -23,4 +24,5 @@
 /dev/fpsensor                                                                   u:object_r:vendor_fp_device:s0
 /dev/focaltech_fp                                                               u:object_r:vendor_fp_device:s0
 /data/vendor/\.fps(/.*)?                                                        u:object_r:vendor_fp_data_file:s0
+/data/vendor/focaltech(/.*)?                                                   u:object_r:vendor_fp_data_file:s0
 /data/vendor/dolby(/.*)?                                                        u:object_r:vendor_dolby_data_file:s0
