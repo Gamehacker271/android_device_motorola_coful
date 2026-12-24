@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <!-- Remotes -->
-  <remote name="gitlab" fetch="https://gitlab.com" />
-
   <!-- Device Tree & Proprietary Vendor Tree -->
-  <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="lineage-22.2" />
+  <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="infinityx-15" />
   <project name="Gamehacker271/proprietary_vendor_motorola_coful" path="vendor/motorola/coful" remote="github" revision="lineage-22.2" />
   <project name="Gamehacker271/vendor_motorola_motcamera" path="vendor/motorola/motcamera" remote="gitlab" revision="lineage-21" />
 
@@ -15,6 +12,7 @@
   <project name="LineageOS/android_hardware_mediatek" path="hardware/mediatek" remote="github" revision="lineage-22.2" />
   <project name="LineageOS/android_device_mediatek_sepolicy_vndr" path="device/mediatek/sepolicy_vndr" remote="github" revision="lineage-22.2" />
 
-  <!-- LineageOS Motorola Hardware (MotoActions) -->
+  <!-- LineageOS Motorola Hardware (MotoActions) & FM Radio -->
   <project name="LineageOS/android_hardware_motorola" path="hardware/motorola" remote="github" revision="lineage-22.2" />
+  <project name="LineageOS/android_packages_apps_FMRadio" path="packages/apps/FMRadio" remote="github" revision="lineage-22.2" />
 </manifest>
