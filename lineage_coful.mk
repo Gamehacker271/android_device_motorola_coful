@@ -28,6 +28,5 @@ PRODUCT_MODEL := moto g(31)
 PRODUCT_GMS_CLIENTID_BASE := android-motorola
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRIVATE_BUILD_DESC="coful_g-user 12 S3RWBS32.125-29-2-4-3 3c754f release-keys"
-
-BUILD_FINGERPRINT := motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys
+    BuildDesc="coful_g-user 12 S3RWBS32.125-29-2-4-3 3c754f release-keys" \
+    BuildFingerprint=motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys
