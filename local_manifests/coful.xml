@@ -3,6 +3,9 @@
   <!-- Remotes -->
   <remote name="gitlab" fetch="https://gitlab.com" />
 
+  <!-- Remove broken Evolution-X QCOM CAF display refs (unused on MediaTek mt6768) -->
+  <remove-project name="hardware_qcom_display" />
+
   <!-- Device Tree & Proprietary Vendor Tree -->
   <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="evox-14" />
   <project name="Gamehacker271/proprietary_vendor_motorola_coful" path="vendor/motorola/coful" remote="github" revision="lineage-21" />
