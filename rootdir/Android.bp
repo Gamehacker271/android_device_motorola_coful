@@ -44,3 +44,9 @@ prebuilt_etc {
     sub_dir: "init/hw",
     vendor: true,
 }
+
+sh_binary {
+    name: "init.coful.fp.sh",
+    src: "bin/init.coful.fp.sh",
+    vendor: true,
+}
