@@ -12,10 +12,10 @@ add_hwservice(hal_fingerprint_default, hal_mot_fingerprint_hwservice)
 set_prop(hal_fingerprint_default, vendor_fp_prop)
 
 # Sensors HAL (DT2W & Moto gestures)
-allow mtk_hal_sensors input_device:dir r_dir_perms;
-allow mtk_hal_sensors input_device:chr_file r_file_perms;
-allow mtk_hal_sensors sysfs:dir r_dir_perms;
-allow mtk_hal_sensors sysfs:file rw_file_perms;
+allow hal_sensors_default input_device:dir r_dir_perms;
+allow hal_sensors_default input_device:chr_file r_file_perms;
+allow hal_sensors_default sysfs:dir r_dir_perms;
+allow hal_sensors_default sysfs:file rw_file_perms;
 
 # Camera HAL (dualcam calibration & imager data)
 allow mtk_hal_camera persist_data_file:dir search;
