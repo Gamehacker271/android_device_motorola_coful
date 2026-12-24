@@ -137,10 +137,11 @@ PRODUCT_PACKAGES += \
 
 # IMS
 PRODUCT_PACKAGES += \
-    CarrierConfigCoful
+    CarrierConfigCoful \
+    mediatek-common
 
 PRODUCT_BOOT_JARS += \
-    mediatek-common \
+    system_ext:mediatek-common \
     mediatek-framework \
     mediatek-ims-base
 
