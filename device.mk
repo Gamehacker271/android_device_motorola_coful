@@ -88,13 +88,16 @@ PRODUCT_PACKAGES += \
     libgatekeeper.vendor \
     libnetutils.vendor \
     libpng.vendor \
+    libprocessgroup.vendor \
     libselinux.vendor \
     libsqlite.vendor \
     libstagefright_foundation-v33 \
+    libsysutils.vendor \
     libwifi-system-iface.vendor
 
-# Shims (Android 12 Thread::run RefBase compatibility for MTK camera HAL)
+# Shims (Android 12 Thread::run RefBase & libbase Trim compatibility)
 PRODUCT_PACKAGES += \
+    libbs33 \
     libutl32
 
 # Vulkan Mali GPU driver symlinks

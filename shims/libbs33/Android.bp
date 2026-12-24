@@ -1,0 +1,16 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libbs33",
+    srcs: ["libbs33.cpp"],
+    shared_libs: [
+        "libbase",
+    ],
+    ldflags: ["-Wl,-z,global"],
+    compile_multilib: "both",
+    vendor: true,
+}
