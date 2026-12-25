@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
+  <!-- Pin CellBroadcastReceiver to android-16.0.0_r4 (matches Infinity-X 16 CellBroadcastService/StatsD) -->
+  <remove-project name="LineageOS/android_packages_apps_CellBroadcastReceiver" />
+  <project path="packages/apps/CellBroadcastReceiver" name="LineageOS/android_packages_apps_CellBroadcastReceiver" groups="pdk-cw-fs,pdk-fs" remote="github" revision="6ea8f37467f03399cff964d47f993b18b220706c" />
+
   <!-- Device Tree & Proprietary Vendor Tree -->
   <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="infinityx-16" />
   <project name="Gamehacker271/proprietary_vendor_motorola_coful" path="vendor/motorola/coful" remote="github" revision="lineage-23.2" />
