@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <!-- Remotes -->
-  <remote name="gitlab" fetch="https://gitlab.com" />
-
   <!-- Device Tree & Proprietary Vendor Tree -->
-  <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="lineage-23.2" />
+  <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="infinityx-16" />
   <project name="Gamehacker271/proprietary_vendor_motorola_coful" path="vendor/motorola/coful" remote="github" revision="lineage-23.2" />
   <project name="Gamehacker271/vendor_motorola_motcamera" path="vendor/motorola/motcamera" remote="gitlab" revision="lineage-21" />
 

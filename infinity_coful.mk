@@ -16,10 +16,16 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
 WITH_ADB_INSECURE := true
 endif
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Project Infinity-X flags
+INFINITY_BUILD_TYPE := UNOFFICIAL
+INFINITY_MAINTAINER := Gamehacker271
+TARGET_SUPPORTS_BLUR := false
+WITH_GAPPS ?= true
 
-PRODUCT_NAME := lineage_coful
+# Inherit some common Infinity-X stuff.
+$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
+
+PRODUCT_NAME := infinity_coful
 PRODUCT_DEVICE := coful
 PRODUCT_MANUFACTURER := motorola
 PRODUCT_BRAND := motorola
