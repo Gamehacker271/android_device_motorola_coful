@@ -69,7 +69,7 @@ repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune
 If you want to sign builds with your own private keys (instead of test keys), place them under `vendor/lineage-priv/keys` before compiling.
 
 ### 3. Pre-Build Tree Patches
-Apply these required compatibility patches for kernel `4.19`, Bluetooth MT6768, and MTK IMS (`ImsService.apk`) before compiling:
+Apply these required compatibility patches for kernel `4.19` and MTK IMS (`ImsService.apk`) before compiling (unsupported MT6768 Bluetooth HCI commands are masked natively in `bluetooth/BluetoothHci.cpp`):
 
 ```bash
 # VendorTree ships stock android.hardware.vibrator-service.mediatek; avoid duplicate IVibrator/default VINTF entry
@@ -78,9 +78,6 @@ rm -rf hardware/mediatek/aidl/vibrator
 # Relax strict kernel 5.4 checks in NetBpfLoad and BpfHandler (kernel 4.19 compatibility)
 sed -i '/Android 25Q2 requires kernel 5.4/{s/ALOGE/ALOGW/;n;/return 6;/d}' packages/modules/Connectivity/bpf/loader/NetBpfLoad.cpp
 sed -i 's|return Status("25Q2+ platform with kernel version < 5.4.0 is unsupported");|// 4.19 compat: allow < 5.4.0|' packages/modules/Connectivity/bpf/netd/BpfHandler.cpp
-
-# Bluetooth MT6768: convert CommandStatus(UNKNOWN_HCI_COMMAND) to CommandComplete for READ_DEFAULT_ERRONEOUS_DATA_REPORTING (b/277589118)
-sed -i 's/if (is_vendor_specific && (is_status && waiting_for == WaitingFor::COMPLETE)/if ((is_vendor_specific || op_code == OpCode::READ_DEFAULT_ERRONEOUS_DATA_REPORTING) \&\& (is_status \&\& waiting_for == WaitingFor::COMPLETE)/' packages/modules/Bluetooth/system/gd/hci/hci_layer.cc
 
 # Kernel 4.19 compat: fallback to epoll_wait when epoll_pwait2 (Linux 5.11+) returns ENOSYS in BLASTBufferQueue
 python3 -c '

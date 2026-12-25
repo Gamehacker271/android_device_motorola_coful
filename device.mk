@@ -137,7 +137,7 @@ PRODUCT_PACKAGES += \
 
 # Bluetooth Audio (AOSP HIDL 2.1 + matched audio.bluetooth.default session) & AIDL HAL
 PRODUCT_PACKAGES += \
-    android.hardware.bluetooth-service.mediatek \
+    android.hardware.bluetooth-service.coful \
     audio.bluetooth.default \
     android.hardware.bluetooth.audio@2.1-impl
 
