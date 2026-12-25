@@ -72,7 +72,7 @@ ln -sf lineage-priv vendor/infinity-priv
 ```
 
 ### 3. Pre-Build Tree Patches
-Infinity-X 16 already includes the `BpfHandler.cpp` (kernel `4.19`) and `BLASTBufferQueue.cpp` (`epoll_wait_with_timeout`) fixes. Apply these remaining 4 patches before compiling:
+Infinity-X 16 already includes the `BpfHandler.cpp` (kernel `4.19`) and `BLASTBufferQueue.cpp` (`epoll_wait_with_timeout`) fixes, and unsupported MT6768 Bluetooth HCI commands are masked natively in `bluetooth/BluetoothHci.cpp`. Apply these remaining 3 patches before compiling:
 
 ```bash
 # VendorTree ships stock android.hardware.vibrator-service.mediatek; avoid duplicate IVibrator/default VINTF entry
@@ -80,9 +80,6 @@ rm -rf hardware/mediatek/aidl/vibrator
 
 # Relax strict kernel 5.4 check in NetBpfLoad (kernel 4.19 compatibility)
 sed -i '/Android 25Q2 requires kernel 5.4/{s/ALOGE/ALOGW/;n;/return 6;/d}' packages/modules/Connectivity/bpf/loader/NetBpfLoad.cpp
-
-# Bluetooth MT6768: convert CommandStatus(UNKNOWN_HCI_COMMAND) to CommandComplete for READ_DEFAULT_ERRONEOUS_DATA_REPORTING (b/277589118)
-sed -i 's/if (is_vendor_specific && (is_status && waiting_for == WaitingFor::COMPLETE)/if ((is_vendor_specific || op_code == OpCode::READ_DEFAULT_ERRONEOUS_DATA_REPORTING) \&\& (is_status \&\& waiting_for == WaitingFor::COMPLETE)/' packages/modules/Bluetooth/system/gd/hci/hci_layer.cc
 
 # IMS/VoLTE MTK compat: restore TelephonyMetrics stub removed in Android 16 (required by ImsService.apk)
 cat << 'EOF' > frameworks/opt/telephony/src/java/com/android/internal/telephony/metrics/TelephonyMetrics.java
