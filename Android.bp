@@ -45,6 +45,20 @@ install_symlink {
     symlink_target: "/vendor/lib64/libutl32.so",
 }
 
+install_symlink {
+    name: "libstagefright_foundat_33_32",
+    vendor: true,
+    installed_location: "lib/libstagefright_foundat_33.so",
+    symlink_target: "/vendor/lib/libstagefright_foundation-v33.so",
+}
+
+install_symlink {
+    name: "libstagefright_foundat_33_64",
+    vendor: true,
+    installed_location: "lib64/libstagefright_foundat_33.so",
+    symlink_target: "/vendor/lib64/libstagefright_foundation-v33.so",
+}
+
 prebuilt_hidl_interfaces {
     name: "coful_prebuilt_hidl_interfaces",
     interfaces: [

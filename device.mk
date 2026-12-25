@@ -106,6 +106,8 @@ PRODUCT_PACKAGES += \
 # Shims (Android 12 Thread::run RefBase, libbase, & tinyxml2 v34 ABI compatibility)
 PRODUCT_PACKAGES += \
     libbs33 \
+    libstagefright_foundat_33_32 \
+    libstagefright_foundat_33_64 \
     libtinyxml2-v34 \
     libtinyxml3_32 \
     libtinyxml3_64 \
