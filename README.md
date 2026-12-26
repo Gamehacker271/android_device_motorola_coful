@@ -98,6 +98,9 @@ sed -i 's/std::vector<uint32_t> uids_pids;/std::vector<uint32_t> uids_pids;\n   
 sed -i 's/static bpf::RingbufEventPoller<LoopbackAccessEvent> \*const sPoller =/if (android::bpf::kernelVersion() < KVER(5, 8, 0)) return nullptr;\n    static bpf::RingbufEventPoller<LoopbackAccessEvent> *const sPoller =/' packages/modules/Connectivity/service/native/libs/libeventpolling/LoopbackEventHandler.cpp
 sed -i 's/if (mMetricsEnabled || mNoteOpsEnabled)/if (mRingbufFd != null \&\& (mMetricsEnabled || mNoteOpsEnabled))/' packages/modules/Connectivity/service/src/com/android/server/connectivity/LocalNetEventListener.java
 
+# Kernel 4.19 compat (Android 17 QPR2): drop Linux 5.7+ cgroup2 "memory_recursiveprot" mount option
+sed -i 's/"memory_recursiveprot"/nullptr/' system/core/libprocessgroup/setup/cgroup_map_write.cpp
+
 # IMS/VoLTE MTK compat: restore TelephonyMetrics stub
 cat << 'EOF' > frameworks/opt/telephony/src/java/com/android/internal/telephony/metrics/TelephonyMetrics.java
 package com.android.internal.telephony.metrics;
