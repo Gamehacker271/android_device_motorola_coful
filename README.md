@@ -81,6 +81,118 @@ mka evolution
 - **Output ZIP:** `out/target/product/coful/EvolutionX-14.0-*-coful-*.zip`
 - **Variants:** Includes GApps and FaceUnlock by default (`WITH_GMS=true`). For a **Vanilla** build, prefix `WITH_GMS=false` before `mka evolution`.
 
+## Build Variants (Core GApps + Gboard / Vanilla / microG)
+
+### 1. Core GApps + Gboard (default)
+GApps is enabled by default in `*_coful.mk`. Trim `vendor/gms` to **Core GApps + Gboard** (removing Chrome, YouTube, Gmail, Drive, Maps, Photos, etc. while keeping `LatinIMEGooglePrebuilt`, GMS Core, Play Store, SetupWizard, and WebView) before building:
+
+```bash
+python3 - << 'PY'
+from pathlib import Path
+import re
+
+BLOAT = {
+    "Chrome", "Chrome-Stub", "TrichromeChrome", "TrichromeChrome-Stub",
+    "YouTube", "YouTubeMusicPrebuilt", "Music2", "Videos",
+    "PrebuiltGmail", "Gmail2", "Drive", "Docs", "Sheets", "Slides", "Keep",
+    "FilesPrebuilt", "Photos", "Maps",
+    "CalendarGooglePrebuilt", "CalendarGoogle", "PrebuiltDeskClockGoogle",
+    "CalculatorGooglePrebuilt", "GoogleContacts", "GoogleDialer", "PrebuiltBugle",
+    "GoogleTTS", "Velvet", "QuickSearchBox", "RecorderPrebuilt",
+    "Meet", "Duo", "News", "PlayGames", "Books",
+    "WellbeingPrebuilt", "DigitalWellbeing", "SafetyHubPrebuilt",
+    "WeatherPixelPrebuilt", "PixelWeather", "AiCorePrebuilt",
+    "AndroidAutoStubPrebuilt", "MarkupGoogle", "MarkupGoogle_v2",
+    "SoundAmplifierPrebuilt", "SwitchAccess", "talkback", "LiveTranscribe",
+    "HealthConnect", "PixelBuds", "TipsPrebuilt", "ScribePrebuilt", "Tycho",
+    "GoogleCamera", "PixelCameraServices", "DreamlinerUpdater",
+    "DreamlinerDreams", "DiagnosticsToolPrebuilt", "TurboPrebuilt",
+    "LocationHistoryPrebuilt", "ArCore",
+}
+KEEP = {"LatinIMEGooglePrebuilt"}  # Always keep Gboard
+
+root = Path("vendor/gms")
+if not root.exists():
+    print(f"WARN: {root} not found; skipping trim")
+else:
+    touched = 0
+    for mk in sorted(root.rglob("*.mk")):
+        if "blobs" in mk.parts:
+            continue
+        lines = mk.read_text(encoding="utf-8", errors="ignore").splitlines(keepends=True)
+        out = []
+        removed = 0
+        for line in lines:
+            tok = line.strip().rstrip("\\").strip()
+            if tok in BLOAT and tok not in KEEP:
+                had_bs = line.rstrip("\r\n").endswith("\\")
+                if not had_bs and out:
+                    prev = out[-1].rstrip("\r\n")
+                    if prev.rstrip().endswith("\\"):
+                        nl = "\n" if out[-1].endswith("\n") else ""
+                        out[-1] = prev.rstrip()[:-1].rstrip() + nl
+                removed += 1
+                continue
+            out.append(line)
+        if removed:
+            mk.write_text("".join(out), encoding="utf-8")
+            touched += 1
+            print(f"Trimmed {removed} bloat entries from {mk}")
+    print(f"Core GApps + Gboard trim done ({touched} files updated)")
+PY
+```
+
+```bash
+source build/envsetup.sh
+lunch lineage_coful-ap2a-userdebug
+mka evolution
+```
+
+### 2. Vanilla (no GApps)
+```bash
+export WITH_GMS=false
+source build/envsetup.sh
+lunch lineage_coful-ap2a-userdebug
+mka installclean
+mka evolution
+```
+
+### 3. microG + Aurora Store (no F-Droid)
+Uses `WITH_COFUL_MICROG=true` (isolated from upstream `WITH_GMS` / `WITH_MICROG` flags):
+
+```bash
+git clone https://github.com/lineageos4microg/android_vendor_partner_gms.git vendor/partner_gms
+mkdir -p vendor/partner_gms/AuroraStore
+AURORA_VER=$(curl -fsSL https://f-droid.org/api/v1/packages/com.aurora.store | python3 -c "import sys,json; print(json.load(sys.stdin)['suggestedVersionCode'])")
+curl -fL -o vendor/partner_gms/AuroraStore/AuroraStore.apk "https://f-droid.org/repo/com.aurora.store_${AURORA_VER}.apk"
+cat << 'EOF' > vendor/partner_gms/AuroraStore/Android.bp
+android_app_import {
+    name: "AuroraStore",
+    apk: "AuroraStore.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+EOF
+cat << 'EOF' > vendor/partner_gms/products/gms.mk
+PRODUCT_PACKAGES += \
+    GmsCore \
+    GsfProxy \
+    FakeStore \
+    AuroraStore
+EOF
+export WITH_GMS=false
+export WITH_COFUL_MICROG=true
+export TARGET_UNOFFICIAL_BUILD_ID=MicroG
+source build/envsetup.sh
+lunch lineage_coful-ap2a-userdebug
+mka installclean
+mka evolution
+```
+
 ## Verified Status
 
 - [x] SELinux `Enforcing`
