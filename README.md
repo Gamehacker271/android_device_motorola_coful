@@ -109,6 +109,11 @@ mka bacon
 - **Important:** Do **not** use `eng` builds on Android 14 (disables dexpreopt and selects `libartd`).
 - **Notes:** Based on the verified `lineage-21` device tree (`vbmeta` with `--flags 3`, 100% EROFS dynamic partitions, `ro.adb.secure=0` on `userdebug`).
 
+## Build Variants (microG Native)
+
+- **microG (default / built-in):** This privacy-focused ROM ships **microG** and its app store natively from upstream (no `vendor/partner_gms` setup or extra flags required).
+- **Google GApps:** Not supported by upstream design.
+
 ## Bring-Up Status
 
 - [x] Device tree adapted from verified `lineage-21` base
