@@ -1214,7 +1214,6 @@ vendor/bin/getgameserver
 vendor/bin/gsm0710muxd
 vendor/bin/hardware_revisions.sh
 vendor/bin/hw/android.hardware.graphics.composer@2.1-service
-vendor/bin/hw/android.hardware.memtrack@1.0-service
 vendor/bin/hw/motorola.hardware.input@1.0-service
 vendor/bin/init.insmod.sh
 vendor/bin/init.mmi.backup.trustlet.sh
@@ -1286,7 +1285,6 @@ vendor/etc/fstab.mtk.zramwb
 vendor/etc/fstb.cfg
 vendor/etc/init/EEReport.rc
 vendor/etc/init/android.hardware.graphics.composer@2.1-service.rc
-vendor/etc/init/android.hardware.memtrack@1.0-service.rc
 vendor/etc/init/atcid.rc
 vendor/etc/init/boringssl_self_test.rc
 vendor/etc/init/chipinfo_init.rc
@@ -1519,10 +1517,8 @@ vendor/lib/android.hidl.allocator@1.0.so
 vendor/lib/arm.graphics-V1-ndk_platform.so
 vendor/lib/framework-permission-aidl-cpp.so
 vendor/lib/hw/android.hardware.boot@1.0-impl-1.2-mtkimpl.so
-vendor/lib/hw/android.hardware.memtrack@1.0-impl.so
 vendor/lib/hw/android.hardware.renderscript@1.0-impl.so
 vendor/lib/hw/local_time.default.so
-vendor/lib/hw/memtrack.default.so
 vendor/lib/libDefaultFpsActor.so
 vendor/lib/libFrameRecord.so
 vendor/lib/libHEVCdec_sa.ca7.android.so
@@ -1722,10 +1718,8 @@ vendor/lib64/android.hidl.allocator@1.0.so
 vendor/lib64/arm.graphics-V1-ndk_platform.so
 vendor/lib64/framework-permission-aidl-cpp.so
 vendor/lib64/hw/android.hardware.boot@1.0-impl-1.2-mtkimpl.so
-vendor/lib64/hw/android.hardware.memtrack@1.0-impl.so
 vendor/lib64/hw/android.hardware.renderscript@1.0-impl.so
 vendor/lib64/hw/local_time.default.so
-vendor/lib64/hw/memtrack.default.so
 vendor/lib64/libDR.so
 vendor/lib64/libDefaultFpsActor.so
 vendor/lib64/libFrameRecord.so
