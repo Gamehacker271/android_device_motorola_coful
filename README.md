@@ -201,8 +201,22 @@ mka bacon
 
 - **Output ZIP:** `out/target/product/coful/lineage-24.0-*.zip`
 
-### Optional: MicroG + Aurora Store Build (No F-Droid)
-LineageOS 24.0 includes restricted signature spoofing natively. To build with microG and Aurora Store instead of Vanilla:
+## Build Variants (Vanilla / Core GApps + Gboard / microG)
+
+### 1. Vanilla (default)
+Upstream manifest does not bundle `vendor/gms`; running the standard build produces a clean Vanilla ZIP:
+
+```bash
+source build/envsetup.sh
+lunch lineage_coful-cp2a-userdebug
+mka bacon
+```
+
+### 2. Core GApps + Gboard
+Since this ROM's manifest is Vanilla-only, flash **NikGapps Core + Addon Gboard** (or MindTheGapps) immediately after flashing the ROM ZIP and before the first boot (before formatting/booting into system).
+
+### 3. microG + Aurora Store (no F-Droid)
+Uses `WITH_COFUL_MICROG=true` via `vendor/partner_gms` (keeping F-Droid excluded):
 
 ```bash
 git clone https://github.com/lineageos4microg/android_vendor_partner_gms.git vendor/partner_gms
@@ -228,7 +242,7 @@ PRODUCT_PACKAGES += \
     FakeStore \
     AuroraStore
 EOF
-export WITH_GMS=true
+export WITH_COFUL_MICROG=true
 export TARGET_UNOFFICIAL_BUILD_ID=MicroG
 source build/envsetup.sh
 lunch lineage_coful-cp2a-userdebug
