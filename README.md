@@ -1,10 +1,12 @@
-# LineageOS 23.2 (Android 16 QPR2 / BP4A) Device Tree for Motorola Moto G31 (`coful` / `cofud`)
+# LineageOS 24.0 (Android 17 / CP2A) Device Tree for Motorola Moto G31 (`coful` / `cofud`)
 
 <p align="center">
   <img src=".github/coful.jpg" alt="Motorola Moto G31 (coful / cofud)" width="600" />
 </p>
 
 Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `mt6768`), verified against stock firmware `motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys` (`VENDOR_SECURITY_PATCH := 2023-12-01`).
+
+> **Status:** Initial Android 17 (`lineage-24.0`) bring-up in progress (WIP).
 
 ## Available Branches
 
@@ -18,6 +20,7 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | Android 15 | Project Infinity-X 2.9 | [`infinityx-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-15) | `lineage-22.2` |
 | Android 16 | LineageOS 23.2 | [`lineage-23.2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-23.2) | `lineage-23.2` |
 | Android 16 | Project Infinity-X 3.12 | [`infinityx-16`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-16) | `lineage-23.2` |
+| Android 17 | LineageOS 24.0 (WIP) | [`lineage-24.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-24.0) | `lineage-24.0` |
 
 ## Device Specifications
 
@@ -37,25 +40,25 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 
 | Component | Repository | Branch |
 |---|---|---|
-| Proprietary Vendor | [`Gamehacker271/proprietary_vendor_motorola_coful`](https://github.com/Gamehacker271/proprietary_vendor_motorola_coful) | `lineage-23.2` |
+| Proprietary Vendor | [`Gamehacker271/proprietary_vendor_motorola_coful`](https://github.com/Gamehacker271/proprietary_vendor_motorola_coful) | `lineage-24.0` |
 | Stock Moto Camera 4 (Git LFS) | [`Gamehacker271/vendor_motorola_motcamera`](https://gitlab.com/Gamehacker271/vendor_motorola_motcamera) | `lineage-21` |
 | Custom Kernel | [`Gamehacker271/android_kernel_motorola_coful`](https://github.com/Gamehacker271/android_kernel_motorola_coful) | `main` |
-| LineageOS MediaTek Hardware | [`LineageOS/android_hardware_mediatek`](https://github.com/LineageOS/android_hardware_mediatek) | `lineage-23.2` |
-| LineageOS MediaTek SEPolicy | [`LineageOS/android_device_mediatek_sepolicy_vndr`](https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr) | `lineage-23.2` |
-| LineageOS Motorola Hardware | [`LineageOS/android_hardware_motorola`](https://github.com/LineageOS/android_hardware_motorola) | `lineage-23.2` |
+| LineageOS MediaTek Hardware | [`LineageOS/android_hardware_mediatek`](https://github.com/LineageOS/android_hardware_mediatek) | `lineage-24.0` |
+| LineageOS MediaTek SEPolicy | [`LineageOS/android_device_mediatek_sepolicy_vndr`](https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr) | `lineage-24.0` |
+| LineageOS Motorola Hardware | [`LineageOS/android_hardware_motorola`](https://github.com/LineageOS/android_hardware_motorola) | `lineage-24.0` |
 
-## Build Instructions (`lineage-23.2`)
+## Build Instructions (`lineage-24.0`)
 
 ### Prerequisites
 - Linux build host with `repo` and `git-lfs` installed (`git lfs install`).
 
 ### 1. Initialize Workspace & Local Manifest
 ```bash
-mkdir -p ~/coful-a16 && cd ~/coful-a16
-repo init -u https://github.com/LineageOS/android.git -b lineage-23.2 --git-lfs
+mkdir -p ~/coful-a17 && cd ~/coful-a17
+repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
 mkdir -p .repo/local_manifests
 curl -fL -o .repo/local_manifests/coful.xml \
-  https://raw.githubusercontent.com/Gamehacker271/android_device_motorola_coful/lineage-23.2/local_manifests/coful.xml
+  https://raw.githubusercontent.com/Gamehacker271/android_device_motorola_coful/lineage-24.0/local_manifests/coful.xml
 ```
 
 > **Note on Moto Camera 4 (`vendor/motorola/motcamera`):** `local_manifests/coful.xml` automatically fetches stock Moto Camera 4 via Git LFS. If you prefer to build without it (falling back to the ROM's default camera app), remove the `vendor_motorola_motcamera` line from `.repo/local_manifests/coful.xml` before running `repo sync`.
@@ -69,27 +72,19 @@ repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune
 If you want to sign builds with your own private keys (instead of test keys), place them under `vendor/lineage-priv/keys` before compiling.
 
 ### 3. Pre-Build Tree Patches
-Apply these required compatibility patches for kernel `4.19` and MTK IMS (`ImsService.apk`) before compiling (unsupported MT6768 Bluetooth HCI commands are masked natively in `bluetooth/BluetoothHci.cpp`):
+Neither `BLASTBufferQueue.cpp` nor `packages/modules/Bluetooth` patches are needed in Android 17 (unsupported MT6768 HCI commands `174, 182, 183`, LMP Sniff Subrating bit 41, and unsolicited `0x0408` events are handled natively in `bluetooth/BluetoothHci.cpp`). Apply these remaining patches before compiling:
 
 ```bash
 # VendorTree ships stock android.hardware.vibrator-service.mediatek; avoid duplicate IVibrator/default VINTF entry
 rm -rf hardware/mediatek/aidl/vibrator
 
-# Relax strict kernel 5.4 checks in NetBpfLoad and BpfHandler (kernel 4.19 compatibility)
+# Relax strict kernel 5.4 / 5.10 / 5.15 checks in NetBpfLoad and BpfHandler (kernel 4.19 compatibility)
 sed -i '/Android 25Q2 requires kernel 5.4/{s/ALOGE/ALOGW/;n;/return 6;/d}' packages/modules/Connectivity/bpf/loader/NetBpfLoad.cpp
-sed -i 's|return Status("25Q2+ platform with kernel version < 5.4.0 is unsupported");|// 4.19 compat: allow < 5.4.0|' packages/modules/Connectivity/bpf/netd/BpfHandler.cpp
+sed -i '/Android 25Q4 requires kernel 5.10/{s/ALOGE/ALOGW/;n;/return 7;/d}' packages/modules/Connectivity/bpf/loader/NetBpfLoad.cpp
+sed -i '/Android 26Q4 requires kernel 5.15/{s/ALOGE/ALOGW/;n;/return 7;/d}' packages/modules/Connectivity/bpf/loader/NetBpfLoad.cpp
+sed -i 's|return Error() << "25Q2+ platform with kernel version < 5.4.0 is unsupported";|// 4.19 compat: allow < 5.4.0|' packages/modules/Connectivity/bpf/netd/BpfHandler.cpp
 
-# Kernel 4.19 compat: fallback to epoll_wait when epoll_pwait2 (Linux 5.11+) returns ENOSYS in BLASTBufferQueue
-python3 -c '
-p="frameworks/native/libs/gui/BLASTBufferQueue.cpp"
-s=open(p).read()
-old="        eventCount = epoll_pwait2(mEpollFd.get(), &event, 1 /*maxevents*/,\n                                  timespec ? &(*timespec) : nullptr, nullptr /*sigmask*/);"
-new=old+"\n        if (eventCount == -1 && errno == ENOSYS) {\n            int timeoutMs = timeout < 0 ? -1 : (timeout >= 2147483647000000LL ? 2147483647 : static_cast<int>((timeout + 999999) / 1000000));\n            eventCount = epoll_wait(mEpollFd.get(), &event, 1 /*maxevents*/, timeoutMs);\n        }"
-assert old in s or "errno == ENOSYS" in s, "Pattern not found"
-if "errno == ENOSYS" not in s: open(p,"w").write(s.replace(old, new, 1))
-'
-
-# IMS/VoLTE MTK compat: restore TelephonyMetrics stub removed in Android 16 (required by ImsService.apk)
+# IMS/VoLTE MTK compat: restore TelephonyMetrics stub removed in Android 16/17 (required by ImsService.apk)
 cat << 'EOF' > frameworks/opt/telephony/src/java/com/android/internal/telephony/metrics/TelephonyMetrics.java
 package com.android.internal.telephony.metrics;
 
@@ -114,61 +109,21 @@ EOF
 ### 4. Build ROM
 ```bash
 source build/envsetup.sh
-lunch lineage_coful-bp4a-userdebug
+lunch lineage_coful-cp2a-userdebug
 mka bacon
 ```
 
-- **Output ZIP:** `out/target/product/coful/lineage-23.2-*.zip`
+- **Output ZIP:** `out/target/product/coful/lineage-24.0-*.zip`
 
-### Optional: MicroG + Aurora Store Build (No F-Droid)
-LineageOS 23.2 includes restricted signature spoofing natively. To build with microG and Aurora Store instead of Vanilla:
+## Bring-Up Status (WIP)
 
-```bash
-git clone https://github.com/lineageos4microg/android_vendor_partner_gms.git vendor/partner_gms
-mkdir -p vendor/partner_gms/AuroraStore
-AURORA_VER=$(curl -fsSL https://f-droid.org/api/v1/packages/com.aurora.store | python3 -c "import sys,json; print(json.load(sys.stdin)['suggestedVersionCode'])")
-curl -fL -o vendor/partner_gms/AuroraStore/AuroraStore.apk "https://f-droid.org/repo/com.aurora.store_${AURORA_VER}.apk"
-cat << 'EOF' > vendor/partner_gms/AuroraStore/Android.bp
-android_app_import {
-    name: "AuroraStore",
-    apk: "AuroraStore.apk",
-    presigned: true,
-    preprocessed: true,
-    product_specific: true,
-    dex_preopt: {
-        enabled: false,
-    },
-}
-EOF
-cat << 'EOF' > vendor/partner_gms/products/gms.mk
-PRODUCT_PACKAGES += \
-    GmsCore \
-    GsfProxy \
-    FakeStore \
-    AuroraStore
-EOF
-export WITH_GMS=true
-export TARGET_UNOFFICIAL_BUILD_ID=MicroG
-source build/envsetup.sh
-lunch lineage_coful-bp4a-userdebug
-mka installclean
-mka bacon
-```
-
-## Verified Status
-
-- [x] SELinux `Enforcing`
-- [x] 100% EROFS dynamic partitions
-- [x] RIL / Baseband / LTE & VoLTE / IMS
-- [x] Wi-Fi (2.4 / 5 GHz)
-- [x] Bluetooth & SCO audio
-- [x] Audio & Dolby Atmos
-- [x] Moto Camera 4 (6 camera devices)
-- [x] Hardware Media C2 (encoder & decoder)
-- [x] Fingerprint (Chipone) & GateKeeper
-- [x] 31/31 Sensors & Auto-Brightness
-- [x] FM Radio
-- [x] MotoActions
+- [ ] First compilation verified on `lineage-24.0`
+- [ ] First boot & SELinux `Enforcing`
+- [ ] RIL / Baseband / LTE & VoLTE / IMS
+- [ ] Wi-Fi (2.4 / 5 GHz)
+- [ ] Bluetooth & Audio / Dolby Atmos
+- [ ] Moto Camera 4 & Hardware Media C2
+- [ ] Fingerprint (Chipone), Sensors, FM Radio & MotoActions
 
 ## Installation
 

@@ -40,7 +40,7 @@ cc_binary {
     stem: "android.hardware.bluetooth-service.mediatek",
     relative_install_path: "hw",
     init_rc: ["bluetooth-service-coful.rc"],
-    vintf_fragments: [":manifest_android.hardware.bluetooth-service.coful.xml"],
+    vintf_fragment_modules: ["android.hardware.bluetooth-service.coful.vintf"],
     vendor: true,
     defaults: ["android.hardware.bluetooth-service-build-defaults.coful"],
     srcs: [
@@ -51,7 +51,8 @@ cc_binary {
     ],
 }
 
-filegroup {
-    name: "manifest_android.hardware.bluetooth-service.coful.xml",
-    srcs: ["bluetooth-service-coful.xml"],
+vintf_fragment {
+    name: "android.hardware.bluetooth-service.coful.vintf",
+    src: "bluetooth-service-coful.xml",
+    vendor: true,
 }
