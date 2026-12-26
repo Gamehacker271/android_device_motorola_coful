@@ -1,10 +1,10 @@
-# LineageOS 24.0 (Android 17 / CP2A) Device Tree for Motorola Moto G31 (`coful` / `cofud`)
+# AxionAOSP 17 (`lineage-24.0` / Android 17 / CP2A) Device Tree for Motorola Moto G31 (`coful` / `cofud`)
 
 <p align="center">
   <img src=".github/coful.jpg" alt="Motorola Moto G31 (coful / cofud)" width="600" />
 </p>
 
-Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `mt6768`), verified against stock firmware `motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys` (`VENDOR_SECURITY_PATCH := 2023-12-01`).
+Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `mt6768`), adapted from `lineage-24.0` for **AxionAOSP 17** (`lineage-24.0`) and verified against stock firmware `motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys` (`VENDOR_SECURITY_PATCH := 2023-12-01`).
 
 ## Available Branches
 
@@ -80,6 +80,19 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | Android 17 | LineageOS 24.0 | [`lineage-24.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-24.0) | `lineage-24.0` |
 | Android 17 QPR2 | Evolution X 12.6 (`cnb-q2`) | [`evox-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-17-qpr2) | `lineage-24.0` |
 | Android 17 QPR2 | PixelOS 17.2 (`seventeen-qpr2`) | [`pixelos-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/pixelos-17-qpr2) | `lineage-24.0` |
+| Android 17 | crDroid 13 (`17.0`) | [`crdroid-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/crdroid-13) | `lineage-24.0` |
+| Android 17 | Project Infinity-X 17 (`17`) | [`infinityx-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-17) | `lineage-24.0` |
+| Android 17 QPR2 | RisingOS-Revived 17 QPR2 (`seventeen-qpr2`) | [`rising-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/rising-17-qpr2) | `lineage-24.0` |
+| Android 17 | DerpFest 17 (`17`) | [`derpfest-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/derpfest-17) | `lineage-24.0` |
+| Android 17 | AxionAOSP 17 (`lineage-24.0`) | [`axion-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/axion-17) | `lineage-24.0` |
+| Android 17 | WitAqua 17.0 (`17.0`) | [`witaqua-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/witaqua-17) | `lineage-24.0` |
+| Android 17 | MistOS 17.0 (`17.0`) | [`mistos-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/mistos-17) | `lineage-24.0` |
+| Android 17 | LMODroid 8.0 (`seventeen-qpr0`) | [`lmodroid-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lmodroid-17) | `lineage-24.0` |
+| Android 17 | /e/OS A17 (`a17`) | [`eos-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/eos-17) | `lineage-24.0` |
+| Android 17 | iodéOS 8 (`v8-staging`) | [`iode-8`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/iode-8) | `lineage-24.0` |
+| Android 17 | BaikalOS 17.0 (`17.0`) | [`baikalos-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/baikalos-17) | `lineage-24.0` |
+| Android 17 | ProjectSakura 17 (`17`) | [`sakura-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/sakura-17) | `lineage-24.0` |
+| Android 17 | SuperiorOS 17.0 (`17.0`) | [`superior-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/superior-17) | `lineage-24.0` |
 
 ## Device Specifications
 
@@ -106,7 +119,7 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | LineageOS MediaTek SEPolicy | [`LineageOS/android_device_mediatek_sepolicy_vndr`](https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr) | `lineage-24.0` |
 | LineageOS Motorola Hardware | [`LineageOS/android_hardware_motorola`](https://github.com/LineageOS/android_hardware_motorola) | `lineage-24.0` |
 
-## Build Instructions (`lineage-24.0`)
+## Build Instructions (`axion-17`)
 
 ### Prerequisites
 - Linux build host with `repo` and `git-lfs` installed (`git lfs install`).
@@ -114,12 +127,13 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 ### 1. Initialize Workspace & Local Manifest
 ```bash
 mkdir -p ~/coful-a17 && cd ~/coful-a17
-repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
+repo init -u https://github.com/AxionAOSP/android.git -b lineage-24.0 --git-lfs
 mkdir -p .repo/local_manifests
 curl -fL -o .repo/local_manifests/coful.xml \
-  https://raw.githubusercontent.com/Gamehacker271/android_device_motorola_coful/lineage-24.0/local_manifests/coful.xml
+  https://raw.githubusercontent.com/Gamehacker271/android_device_motorola_coful/axion-17/local_manifests/coful.xml
 ```
 
+> **Note:** `coful.xml` defines the `gitlab` remote only because AxionAOSP already defines `github`.
 > **Note on Moto Camera 4 (`vendor/motorola/motcamera`):** `local_manifests/coful.xml` automatically fetches stock Moto Camera 4 via Git LFS. If you prefer to build without it (falling back to the ROM's default camera app), remove the `vendor_motorola_motcamera` line from `.repo/local_manifests/coful.xml` before running `repo sync`.
 
 ### 2. Sync Sources
@@ -186,52 +200,13 @@ lunch lineage_coful-cp2a-userdebug
 mka bacon
 ```
 
-- **Output ZIP:** `out/target/product/coful/lineage-24.0-*.zip`
+- **Output ZIP:** `out/target/product/coful/axion-*.zip`
 
-### Optional: MicroG + Aurora Store Build (No F-Droid)
-LineageOS 24.0 includes restricted signature spoofing natively. To build with microG and Aurora Store instead of Vanilla:
+## Bring-Up Status
 
-```bash
-git clone https://github.com/lineageos4microg/android_vendor_partner_gms.git vendor/partner_gms
-mkdir -p vendor/partner_gms/AuroraStore
-AURORA_VER=$(curl -fsSL https://f-droid.org/api/v1/packages/com.aurora.store | python3 -c "import sys,json; print(json.load(sys.stdin)['suggestedVersionCode'])")
-curl -fL -o vendor/partner_gms/AuroraStore/AuroraStore.apk "https://f-droid.org/repo/com.aurora.store_${AURORA_VER}.apk"
-cat << 'EOF' > vendor/partner_gms/AuroraStore/Android.bp
-android_app_import {
-    name: "AuroraStore",
-    apk: "AuroraStore.apk",
-    presigned: true,
-    preprocessed: true,
-    product_specific: true,
-    dex_preopt: {
-        enabled: false,
-    },
-}
-EOF
-cat << 'EOF' > vendor/partner_gms/products/gms.mk
-PRODUCT_PACKAGES += \
-    GmsCore \
-    GsfProxy \
-    FakeStore \
-    AuroraStore
-EOF
-export WITH_GMS=true
-export TARGET_UNOFFICIAL_BUILD_ID=MicroG
-source build/envsetup.sh
-lunch lineage_coful-cp2a-userdebug
-mka installclean
-mka bacon
-```
-
-## Verified Status
-
-- [x] First compilation verified on `lineage-24.0`
-- [x] First boot & SELinux `Enforcing`
-- [x] RIL / Baseband / LTE & VoLTE / IMS
-- [x] Wi-Fi (2.4 / 5 GHz)
-- [x] Bluetooth & Audio / Dolby Atmos
-- [x] Moto Camera 4 & Hardware Media C2
-- [x] Fingerprint (Chipone), Sensors, FM Radio & MotoActions
+- [x] Device tree adapted from verified `lineage-24.0` base
+- [ ] First compilation verified on `axion-17`
+- [ ] First boot & SELinux `Enforcing` verified on hardware
 
 ## Known Issues
 
