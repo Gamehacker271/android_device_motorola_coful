@@ -202,6 +202,55 @@ mka bacon
 
 - **Output ZIP:** `out/target/product/coful/crDroidAndroid-17.0-*.zip`
 
+## Build Variants (Vanilla / Core GApps + Gboard / microG)
+
+### 1. Vanilla (default)
+Upstream manifest does not bundle `vendor/gms`; running the standard build produces a clean Vanilla ZIP:
+
+```bash
+source build/envsetup.sh
+lunch lineage_coful-cp2a-userdebug
+mka bacon
+```
+
+### 2. Core GApps + Gboard
+Since this ROM's manifest is Vanilla-only, flash **NikGapps Core + Addon Gboard** (or MindTheGapps) immediately after flashing the ROM ZIP and before the first boot (before formatting/booting into system).
+
+### 3. microG + Aurora Store (no F-Droid)
+Uses `WITH_COFUL_MICROG=true` via `vendor/partner_gms` (keeping F-Droid excluded):
+
+```bash
+git clone https://github.com/lineageos4microg/android_vendor_partner_gms.git vendor/partner_gms
+mkdir -p vendor/partner_gms/AuroraStore
+AURORA_VER=$(curl -fsSL https://f-droid.org/api/v1/packages/com.aurora.store | python3 -c "import sys,json; print(json.load(sys.stdin)['suggestedVersionCode'])")
+curl -fL -o vendor/partner_gms/AuroraStore/AuroraStore.apk "https://f-droid.org/repo/com.aurora.store_${AURORA_VER}.apk"
+cat << 'EOF' > vendor/partner_gms/AuroraStore/Android.bp
+android_app_import {
+    name: "AuroraStore",
+    apk: "AuroraStore.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+EOF
+cat << 'EOF' > vendor/partner_gms/products/gms.mk
+PRODUCT_PACKAGES += \
+    GmsCore \
+    GsfProxy \
+    FakeStore \
+    AuroraStore
+EOF
+export WITH_COFUL_MICROG=true
+export TARGET_UNOFFICIAL_BUILD_ID=MicroG
+source build/envsetup.sh
+lunch lineage_coful-cp2a-userdebug
+mka installclean
+mka bacon
+```
+
 ## Bring-Up Status
 
 - [x] Device tree adapted from verified `lineage-24.0` base
