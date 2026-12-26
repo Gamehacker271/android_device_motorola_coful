@@ -37,7 +37,6 @@ cc_library_static {
 
 cc_binary {
     name: "android.hardware.bluetooth-service.coful",
-    stem: "android.hardware.bluetooth-service.mediatek",
     relative_install_path: "hw",
     init_rc: ["bluetooth-service-coful.rc"],
     vintf_fragments: [":manifest_android.hardware.bluetooth-service.coful.xml"],
