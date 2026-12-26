@@ -95,10 +95,10 @@ binder_call(hal_dms_default, hal_audio_default)
 allow audioserver hal_dms_hwservice:hwservice_manager find;
 binder_call(audioserver, hal_dms_default)
 binder_call(hal_dms_default, audioserver)
-allow platform_app hal_dms_hwservice:hwservice_manager find;
-binder_call(platform_app, hal_dms_default)
-binder_call(hal_dms_default, platform_app)
-get_prop(platform_app, vendor_dolby_prop)
+allow platform_app_all hal_dms_hwservice:hwservice_manager find;
+binder_call(platform_app_all, hal_dms_default)
+binder_call(hal_dms_default, platform_app_all)
+get_prop(platform_app_all, vendor_dolby_prop)
 
 # Thermal
 get_prop(thermal_manager, vendor_thermal_prop)
