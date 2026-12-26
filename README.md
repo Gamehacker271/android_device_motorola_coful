@@ -91,6 +91,13 @@ sed -i 's/critical: true,/critical: false,/' system/bpf/loader/bpfloader.rs
 # Kernel 4.19 compat: do not abort in Loader.cpp when filterPowerSupplyEvents.o (Linux 5.3+ BPF loop) fails under /vendor/etc/bpf
 sed -i 's/if (critical) success = false;/if (critical) ALOGW("4.19 compat: ignoring critical vendor bpf failure");/' system/bpf/loader/Loader.cpp
 
+# Kernel 4.19 compat: skip BPF ringbuf (Linux 5.8+) in LocalNetEventHandler and LoopbackEventHandler
+sed -i 's/return GetRingbuf()->GetDuplicateFd();/auto *rb = GetRingbuf(); return rb ? rb->GetDuplicateFd() : android::base::unique_fd();/' packages/modules/Connectivity/service/native/libs/libeventpolling/include/libeventpolling/LocalNetEventHandler.h
+sed -i 's/static LocalNetEventRingbuf \*const sRingbuf =/if (android::bpf::kernelVersion() < KVER(5, 8, 0)) return nullptr;\n    static LocalNetEventRingbuf *const sRingbuf =/' packages/modules/Connectivity/service/native/libs/libeventpolling/LocalNetEventHandler.cpp
+sed -i 's/std::vector<uint32_t> uids_pids;/std::vector<uint32_t> uids_pids;\n    if (!GetRingbuf()) return {};/' packages/modules/Connectivity/service/native/libs/libeventpolling/LocalNetEventHandler.cpp
+sed -i 's/static bpf::RingbufEventPoller<LoopbackAccessEvent> \*const sPoller =/if (android::bpf::kernelVersion() < KVER(5, 8, 0)) return nullptr;\n    static bpf::RingbufEventPoller<LoopbackAccessEvent> *const sPoller =/' packages/modules/Connectivity/service/native/libs/libeventpolling/LoopbackEventHandler.cpp
+sed -i 's/if (mMetricsEnabled || mNoteOpsEnabled)/if (mRingbufFd != null \&\& (mMetricsEnabled || mNoteOpsEnabled))/' packages/modules/Connectivity/service/src/com/android/server/connectivity/LocalNetEventListener.java
+
 # IMS/VoLTE MTK compat: restore TelephonyMetrics stub removed in Android 16/17 (required by ImsService.apk)
 cat << 'EOF' > frameworks/opt/telephony/src/java/com/android/internal/telephony/metrics/TelephonyMetrics.java
 package com.android.internal.telephony.metrics;
