@@ -87,6 +87,9 @@ sed -i 's|return Error() << "25Q2+ platform with kernel version < 5.4.0 is unsup
 # Kernel 4.19 compat: mark bpfRingbufProg.bpf non-critical (userdebug-only test requiring Linux 5.8+)
 sed -i 's/critical: true,/critical: false,/' system/bpf/loader/bpfloader.rs
 
+# Kernel 4.19 compat: do not abort in Loader.cpp when filterPowerSupplyEvents.o (Linux 5.3+ BPF loop) fails under /vendor/etc/bpf
+sed -i 's/if (critical) success = false;/if (critical) ALOGW("4.19 compat: ignoring critical vendor bpf failure");/' system/bpf/loader/Loader.cpp
+
 # IMS/VoLTE MTK compat: restore TelephonyMetrics stub removed in Android 16/17 (required by ImsService.apk)
 cat << 'EOF' > frameworks/opt/telephony/src/java/com/android/internal/telephony/metrics/TelephonyMetrics.java
 package com.android.internal.telephony.metrics;
