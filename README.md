@@ -83,6 +83,7 @@ sed -i '/Android 25Q2 requires kernel 5.4/{s/ALOGE/ALOGW/;n;/return 6;/d}' packa
 sed -i '/Android 25Q4 requires kernel 5.10/{s/ALOGE/ALOGW/;n;/return 7;/d}' packages/modules/Connectivity/bpf/loader/NetBpfLoad.cpp
 sed -i '/Android 26Q4 requires kernel 5.15/{s/ALOGE/ALOGW/;n;/return 7;/d}' packages/modules/Connectivity/bpf/loader/NetBpfLoad.cpp
 sed -i 's|return Error() << "25Q2+ platform with kernel version < 5.4.0 is unsupported";|// 4.19 compat: allow < 5.4.0|' packages/modules/Connectivity/bpf/netd/BpfHandler.cpp
+sed -i 's/4_19, 5_4, T, 25Q2)/4_19, 5_4, T, MAXAPI)/g' packages/modules/Connectivity/bpf/progs/netd.c
 
 # Kernel 4.19 compat: mark bpfRingbufProg.bpf non-critical (userdebug-only test requiring Linux 5.8+)
 sed -i 's/critical: true,/critical: false,/' system/bpf/loader/bpfloader.rs
