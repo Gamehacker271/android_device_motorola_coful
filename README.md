@@ -202,6 +202,11 @@ mka bacon
 
 - **Output ZIP:** `out/target/product/coful/e-*-a17-*.zip`
 
+## Build Variants (microG Native)
+
+- **microG (default / built-in):** This privacy-focused ROM ships **microG** and its app store natively from upstream (no `vendor/partner_gms` setup or extra flags required).
+- **Google GApps:** Not supported by upstream design.
+
 ## Bring-Up Status
 
 - [x] Device tree adapted from verified `lineage-24.0` base
