@@ -78,6 +78,9 @@ PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.1-impl-mock \
     fastbootd
 
+# Restore legacy kernel 4.19 ION implementation in libion (A17 ion.c is a stub returning -1)
+$(call soong_config_set_bool,libion,legacy_impl,true)
+
 # Vendor libraries required by Android 12 MTK/Motorola blobs on A14 (post-VNDK deprecation)
 PRODUCT_PACKAGES += \
     android.hardware.gnss-V1-ndk.vendor \
@@ -94,6 +97,7 @@ PRODUCT_PACKAGES += \
     libexif.vendor \
     libexpat.vendor \
     libgatekeeper.vendor \
+    libion.vendor \
     libnetutils.vendor \
     libpng.vendor \
     libprocessgroup.vendor \
