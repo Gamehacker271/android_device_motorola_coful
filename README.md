@@ -228,15 +228,15 @@ mka evolution
 
 - **Output ZIP:** `out/target/product/coful/EvolutionX-17.0-*.zip`
 
-## Bring-Up Status
+## Verified Status
 
-- [ ] First compilation verified on `evox-17-qpr2`
-- [ ] First boot & SELinux `Enforcing`
-- [ ] RIL / Baseband / LTE & VoLTE / IMS
-- [ ] Wi-Fi (2.4 / 5 GHz)
-- [ ] Bluetooth & Audio / Dolby Atmos
-- [ ] Moto Camera 4 & Hardware Media C2
-- [ ] Fingerprint (Chipone), Sensors, FM Radio & MotoActions
+- [x] First compilation verified on `evox-17-qpr2`
+- [x] First boot & SELinux `Enforcing`
+- [x] RIL / Baseband / LTE & VoLTE / IMS
+- [x] Wi-Fi (2.4 / 5 GHz)
+- [x] Bluetooth & Audio / Dolby Atmos
+- [x] Moto Camera 4 & Hardware Media C2
+- [x] Fingerprint (Chipone), Sensors, FM Radio & MotoActions
 
 ## Known Issues
 
