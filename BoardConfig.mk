@@ -162,8 +162,7 @@ WIFI_DRIVER_STATE_OFF := "0"
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 
-# FM Radio
-BOARD_HAVE_MTK_FM := true
+# FM Radio (build libfmjni from packages/apps/FMRadio/jni/fmr)
 
 # Inherit the proprietary files
 -include vendor/motorola/coful/BoardConfigVendor.mk
