@@ -16,6 +16,13 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
 WITH_ADB_INSECURE := true
 endif
 
+# Evolution X 12.6 (cnb-q2 / Android 17 QPR2)
+EVO_BUILD_TYPE := Unofficial
+TARGET_USES_PICO_GAPPS := true
+TARGET_EXCLUDES_AUDIOFX := true
+TARGET_SCREEN_WIDTH := 1080
+TARGET_SCREEN_HEIGHT := 2400
+
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
@@ -26,12 +33,6 @@ PRODUCT_BRAND := motorola
 PRODUCT_MODEL := moto g(31)
 
 PRODUCT_GMS_CLIENTID_BASE := android-motorola
-
-# Evolution X 12.6 (cnb-q2 / Android 17 QPR2)
-EVO_BUILD_TYPE := Unofficial
-TARGET_EXCLUDES_AUDIOFX := true
-TARGET_SCREEN_WIDTH := 1080
-TARGET_SCREEN_HEIGHT := 2400
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="coful_g-user 12 S3RWBS32.125-29-2-4-3 3c754f release-keys" \

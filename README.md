@@ -121,7 +121,7 @@ EOF
 ```
 
 ### 4. Build ROM
-GApps (`WITH_GMS=true`) is enabled by default in Evolution X 12.6. Export `WITH_GMS=false` before `lunch` if you want a Vanilla build.
+Core/Pico GApps (`TARGET_USES_PICO_GAPPS := true` → `vendor/gms/gms_pico.mk`) is enabled by default in `lineage_coful.mk`. Export `WITH_GMS=false` before `lunch` if you want a Vanilla build.
 
 ```bash
 source build/envsetup.sh
