@@ -17,9 +17,9 @@ WITH_ADB_INSECURE := true
 endif
 
 # Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+$(call inherit-product, vendor/alpha/config/common_full_phone.mk)
 
-PRODUCT_NAME := lineage_coful
+PRODUCT_NAME := alpha_coful
 PRODUCT_DEVICE := coful
 PRODUCT_MANUFACTURER := motorola
 PRODUCT_BRAND := motorola
