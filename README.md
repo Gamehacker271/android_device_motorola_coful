@@ -120,6 +120,67 @@ public class TelephonyMetrics {
 EOF
 ```
 
+### Optional: Trim Pico GApps to True Core GApps
+Evolution X's smallest built-in tier (`gms_pico.mk`) still includes Chrome, Gboard, Google Dialer/Contacts/Clock/Calculator, VelvetGo, Wellbeing, Android Auto, TalkBack, and TTS. To keep only GMS Core, GSF, Play Store (`Phonesky`), SetupWizard, WebView, essential system services, and the EvoX Launcher, overwrite `vendor/gms/gms_pico.mk` before building:
+
+```bash
+cat << 'EOF' > vendor/gms/gms_pico.mk
+# Core GApps for Evolution X 12.6 (GMS Core + Play Store + essential system services only)
+DISABLE_DEXPREOPT_CHECK := true
+
+PRODUCT_PACKAGES += \
+    com.google.android.gmssystem.prodvic
+
+# Essential WebView & Theme stubs
+PRODUCT_PACKAGES += \
+    PixelThemesStub2026 \
+    TrichromeLibrary \
+    TrichromeLibrary-Stub \
+    WebViewGoogle \
+    WebViewGoogle-Stub
+
+# Core GMS priv-apps & Play Store
+PRODUCT_PACKAGES += \
+    ConfigUpdater \
+    GoogleRestorePrebuilt-v1054408 \
+    PartnerSetupPrebuilt \
+    Phonesky \
+    PrebuiltPixelCoreServices \
+    SettingsIntelligenceGooglePrebuilt \
+    SetupWizardPrebuilt_cd1a \
+    VerifierPrebuiltClassic
+
+# Core system / system_ext GMS services & Launcher
+PRODUCT_PACKAGES += \
+    GoogleExtShared \
+    DocumentsUIGoogle \
+    GooglePackageInstaller \
+    GoogleFeedback \
+    GoogleServicesFramework \
+    MoseyApp \
+    NexusLauncherRelease \
+    SetupWizardPixelPrebuilt_cd1a \
+    StorageManagerGoogle \
+    WallpaperPickerGoogleRelease
+
+# PrebuiltGmsCore
+PRODUCT_PACKAGES += \
+    PrebuiltGmsCoreVic_AdsDynamite \
+    PrebuiltGmsCoreVic_CronetDynamite \
+    PrebuiltGmsCoreVic_DynamiteLoader \
+    PrebuiltGmsCoreVic_DynamiteModulesA \
+    PrebuiltGmsCoreVic_DynamiteModulesC \
+    PrebuiltGmsCoreVic_GoogleCertificates \
+    PrebuiltGmsCoreVic_MapsDynamite \
+    PrebuiltGmsCoreVic_MeasurementDynamite \
+    AndroidPlatformServices
+
+$(call inherit-product, vendor/gms/product/blobs/product_blobs.mk)
+$(call inherit-product, vendor/gms/system/blobs/system_blobs.mk)
+$(call inherit-product, vendor/gms/system_ext/blobs/system-ext_blobs.mk)
+EOF
+```
+
 ### 4. Build ROM
 Core/Pico GApps (`TARGET_USES_PICO_GAPPS := true` → `vendor/gms/gms_pico.mk`) is enabled by default in `lineage_coful.mk`. Export `WITH_GMS=false` before `lunch` if you want a Vanilla build.
 
