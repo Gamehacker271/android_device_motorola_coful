@@ -103,7 +103,7 @@ sed -i 's/if (mMetricsEnabled || mNoteOpsEnabled)/if (mRingbufFd != null \&\& (m
 sed -i 's/"memory_recursiveprot"/nullptr/' system/core/libprocessgroup/setup/cgroup_map_write.cpp
 
 # Android 17 QPR2 compat: disable optimize_signaled_fence in LayerSnapshot.cpp (avoids SurfaceFlinger abort)
-sed -i 's/FlagManager::getInstance().optimize_signaled_fence()/false/' frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshot.cpp
+sed -i 's/FlagManager::getInstance().optimize_signaled_fence()/(false)/' frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshot.cpp
 
 # Android 17 QPR2 vendor compat: export non-const unwindstack::Elf::GetRelPc alias for stock MTK libudf.so (camerahalserver)
 cat << 'EOF' >> system/unwinding/libunwindstack/Elf.cpp
