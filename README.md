@@ -84,8 +84,8 @@ sed -i '/Android 25Q4 requires kernel 5.10/{s/ALOGE/ALOGW/;n;/return 7;/d}' pack
 sed -i '/Android 26Q4 requires kernel 5.15/{s/ALOGE/ALOGW/;n;/return 7;/d}' packages/modules/Connectivity/bpf/loader/NetBpfLoad.cpp
 sed -i 's|return Error() << "25Q2+ platform with kernel version < 5.4.0 is unsupported";|// 4.19 compat: allow < 5.4.0|' packages/modules/Connectivity/bpf/netd/BpfHandler.cpp
 
-# Kernel 4.19 compat: avoid panic in BpfLoader-rs on bpfRingbufProg.bpf (userdebug-only test requiring Linux 5.8+)
-sed -i 's/panic!("Error when loading {0}: {e}", file_desc.filename);/error!("Error when loading {0}: {e}", file_desc.filename);/' system/bpf/loader/bpfloader.rs
+# Kernel 4.19 compat: mark bpfRingbufProg.bpf non-critical (userdebug-only test requiring Linux 5.8+)
+sed -i 's/critical: true,/critical: false,/' system/bpf/loader/bpfloader.rs
 
 # IMS/VoLTE MTK compat: restore TelephonyMetrics stub removed in Android 16/17 (required by ImsService.apk)
 cat << 'EOF' > frameworks/opt/telephony/src/java/com/android/internal/telephony/metrics/TelephonyMetrics.java
