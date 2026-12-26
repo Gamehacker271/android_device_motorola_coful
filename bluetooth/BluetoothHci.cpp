@@ -167,6 +167,27 @@ ndk::ScopedAStatus BluetoothHci::initialize(const std::shared_ptr<IBluetoothHciC
                     cb->hciEventReceived(patched);
                     return;
                 }
+                // Mask LMP Sniff Subrating (Page 0, Bit 41 = Byte 5, Bit 1 = 0x02) because
+                // ControllerImpl::SupportsSniffSubrating() checks LMP features, not supported commands.
+                if (raw_event.size() >= 14 && raw_event[0] == 0x0e &&
+                    raw_event[3] == 0x03 && raw_event[4] == 0x10 && raw_event[5] == 0x00) {
+                    std::vector<uint8_t> patched = raw_event;
+                    patched[11] &= static_cast<uint8_t>(~0x02);
+                    ALOGI("Masked LMP Sniff Subrating (0x1003): byte5=0x%02x->0x%02x",
+                          raw_event[11], patched[11]);
+                    cb->hciEventReceived(patched);
+                    return;
+                }
+                if (raw_event.size() >= 16 && raw_event[0] == 0x0e &&
+                    raw_event[3] == 0x04 && raw_event[4] == 0x10 &&
+                    raw_event[5] == 0x00 && raw_event[6] == 0x00) {
+                    std::vector<uint8_t> patched = raw_event;
+                    patched[13] &= static_cast<uint8_t>(~0x02);
+                    ALOGI("Masked LMP Sniff Subrating (0x1004 page0): byte5=0x%02x->0x%02x",
+                          raw_event[13], patched[13]);
+                    cb->hciEventReceived(patched);
+                    return;
+                }
                 if (raw_event.size() >= 5 && raw_event[0] == 0x0e &&
                     raw_event[3] == 0x08 && raw_event[4] == 0x04) {
                     int prev = pending_cancel->load(std::memory_order_acquire);
