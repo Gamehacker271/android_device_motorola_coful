@@ -20,8 +20,8 @@
     "branch": "lineage-24.0"
   },
   {
-    "repository": "LineageOS/android_hardware_motorola",
+    "repository": "PixelOS-AOSP/android_hardware_motorola",
     "target_path": "hardware/motorola",
-    "branch": "lineage-24.0"
+    "branch": "seventeen-qpr2"
   }
 ]

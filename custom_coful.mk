@@ -16,16 +16,21 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
 WITH_ADB_INSECURE := true
 endif
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit some common PixelOS stuff.
+$(call inherit-product, vendor/custom/config/common_full_phone.mk)
 
-PRODUCT_NAME := lineage_coful
+PRODUCT_NAME := custom_coful
 PRODUCT_DEVICE := coful
 PRODUCT_MANUFACTURER := motorola
 PRODUCT_BRAND := motorola
 PRODUCT_MODEL := moto g(31)
 
 PRODUCT_GMS_CLIENTID_BASE := android-motorola
+
+# PixelOS 17.2 (seventeen-qpr2 / Android 17 QPR2)
+TARGET_EXCLUDES_AUDIOFX := true
+TARGET_SCREEN_WIDTH := 1080
+TARGET_SCREEN_HEIGHT := 2400
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="coful_g-user 12 S3RWBS32.125-29-2-4-3 3c754f release-keys" \
