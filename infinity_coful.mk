@@ -19,6 +19,11 @@ WITH_GAPPS ?= false
 TARGET_SHIPS_FULL_GAPPS := false
 
 # Inherit some common Infinity-X stuff.
+# Optional microG + Aurora Store (no F-Droid) via vendor/partner_gms
+ifeq ($(WITH_COFUL_MICROG),true)
+$(call inherit-product-if-exists, vendor/partner_gms/products/gms.mk)
+endif
+
 $(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 
 PRODUCT_NAME := infinity_coful
