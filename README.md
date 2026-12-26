@@ -131,8 +131,9 @@ DISABLE_DEXPREOPT_CHECK := true
 PRODUCT_PACKAGES += \
     com.google.android.gmssystem.prodvic
 
-# Essential WebView & Theme stubs
+# Essential WebView, Gboard & Theme stubs
 PRODUCT_PACKAGES += \
+    LatinIMEGooglePrebuilt \
     PixelThemesStub2026 \
     TrichromeLibrary \
     TrichromeLibrary-Stub \
