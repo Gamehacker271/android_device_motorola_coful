@@ -5,9 +5,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_coful.mk
+    $(LOCAL_DIR)/spark_coful.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_coful-user \
-    lineage_coful-userdebug \
-    lineage_coful-eng
+    spark_coful-user \
+    spark_coful-userdebug \
+    spark_coful-eng

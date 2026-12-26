@@ -1,10 +1,10 @@
-# LineageOS 20.0 (Android 13) Device Tree for Motorola Moto G31 (`coful` / `cofud`)
+# SparkOS 13 (`pyro` / Android 13) Device Tree for Motorola Moto G31 (`coful` / `cofud`)
 
 <p align="center">
   <img src=".github/coful.jpg" alt="Motorola Moto G31 (coful / cofud)" width="600" />
 </p>
 
-Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `mt6768`), verified against stock firmware `motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys` (`VENDOR_SECURITY_PATCH := 2023-12-01`).
+Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `mt6768`), adapted from `lineage-20` for **SparkOS 13** (`pyro`) and verified against stock firmware `motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys` (`VENDOR_SECURITY_PATCH := 2023-12-01`).
 
 ## Available Branches
 
@@ -12,12 +12,26 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 |---|---|---|---|
 | Android 13 | LineageOS 20.0 | [`lineage-20`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-20) | `lineage-20` |
 | Android 13 | crDroid 9 | [`crdroid-9`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/crdroid-9) | `lineage-20` |
+| Android 13 | AlphaDroid 1.x (`alpha-13`) | [`alphadroid-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/alphadroid-13) | `lineage-20` |
+| Android 13 | AICP 18.0 (`t13.0`) | [`aicp-18`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/aicp-18) | `lineage-20` |
+| Android 13 | BaikalOS 13.0 (`13.0`) | [`baikalos-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/baikalos-13) | `lineage-20` |
+| Android 13 | LeafOS 2.0 (`leaf-2.0`) | [`leafos-2.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/leafos-2.0) | `lineage-20` |
+| Android 13 | LMODroid 4.0 (`thirteen`) | [`lmodroid-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lmodroid-13) | `lineage-20` |
+| Android 13 | LineageOS-UL 20.0 (`lineage-20.0`) | [`lineage-ul-20`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-ul-20) | `lineage-20` |
+| Android 13 | ForkLineageOS 20.0 (`lineage-20.0`) | [`forklineage-20`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/forklineage-20) | `lineage-20` |
+| Android 13 | Havoc-OS 6.x (`thirteen`) | [`havoc-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/havoc-13) | `lineage-20` |
+| Android 13 | SparkOS 13 (`pyro`) | [`spark-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/spark-13) | `lineage-20` |
+| Android 13 | /e/OS (`v1-t`) | [`eos-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/eos-13) | `lineage-20` |
+| Android 13 | iodéOS 4 (`v4-staging`) | [`iode-4`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/iode-4) | `lineage-20` |
 | Android 14 | LineageOS 21.0 | [`lineage-21`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-21) | `lineage-21` |
 | Android 14 | Evolution X 9.x (`udc`) | [`evox-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-14) | `lineage-21` |
 | Android 15 | LineageOS 22.2 | [`lineage-22.2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-22.2) | `lineage-22.2` |
 | Android 15 | Project Infinity-X 2.9 | [`infinityx-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-15) | `lineage-22.2` |
 | Android 16 | LineageOS 23.2 | [`lineage-23.2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-23.2) | `lineage-23.2` |
 | Android 16 | Project Infinity-X 3.12 | [`infinityx-16`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-16) | `lineage-23.2` |
+| Android 17 | LineageOS 24.0 | [`lineage-24.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-24.0) | `lineage-24.0` |
+| Android 17 QPR2 | Evolution X 12.6 (`cnb-q2`) | [`evox-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-17-qpr2) | `lineage-24.0` |
+| Android 17 QPR2 | PixelOS 17.2 (`seventeen-qpr2`) | [`pixelos-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/pixelos-17-qpr2) | `lineage-24.0` |
 
 ## Device Specifications
 
@@ -44,7 +58,7 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | LineageOS MediaTek SEPolicy | [`LineageOS/android_device_mediatek_sepolicy_vndr`](https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr) | `lineage-20` |
 | LineageOS Motorola Hardware | [`LineageOS/android_hardware_motorola`](https://github.com/LineageOS/android_hardware_motorola) | `lineage-20` |
 
-## Build Instructions (`lineage-20`)
+## Build Instructions (`spark-13`)
 
 ### Prerequisites
 - Linux build host with `repo` and `git-lfs` installed (`git lfs install`).
@@ -52,12 +66,13 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 ### 1. Initialize Workspace & Local Manifest
 ```bash
 mkdir -p ~/coful && cd ~/coful
-repo init -u https://github.com/LineageOS/android.git -b lineage-20.0 --git-lfs
+repo init -u https://github.com/Spark-Rom/manifest.git -b pyro --git-lfs
 mkdir -p .repo/local_manifests
 curl -fL -o .repo/local_manifests/coful.xml \
-  https://raw.githubusercontent.com/Gamehacker271/android_device_motorola_coful/lineage-20/local_manifests/coful.xml
+  https://raw.githubusercontent.com/Gamehacker271/android_device_motorola_coful/spark-13/local_manifests/coful.xml
 ```
 
+> **Note:** `coful.xml` omits `<remote>` declarations because SparkOS already defines `github` in `default.xml` and `gitlab` in `snippets/spark.xml`.
 > **Note on Moto Camera 4 (`vendor/motorola/motcamera`):** `local_manifests/coful.xml` automatically fetches stock Moto Camera 4 via Git LFS. If you prefer to build without it (falling back to the ROM's default camera app), remove the `vendor_motorola_motcamera` line from `.repo/local_manifests/coful.xml` before running `repo sync`.
 
 ### 2. Sync Sources
@@ -66,32 +81,23 @@ repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune
 ```
 
 ### Optional: Release Signing Keys
-If you want to sign builds with your own private keys (instead of test keys), place them under `vendor/lineage-priv/keys` before compiling.
+If you want to sign builds with your own private keys (instead of test keys), place them under `vendor/spark-priv/keys` before compiling.
 
 ### 3. Build ROM
 ```bash
 source build/envsetup.sh
-lunch lineage_coful-userdebug
-mka bacon
+lunch spark_coful-userdebug
+mka spark
 ```
 
-- **Output ZIP:** `out/target/product/coful/lineage-20.0-*.zip`
-- **Notes:** `vbmeta` with `--flags 3` and 100% EROFS dynamic partitions are preconfigured. `userdebug` builds ship with `ro.adb.secure=0` for early-boot debugging.
+- **Output ZIP:** `out/target/product/coful/Spark-*.zip`
+- **Notes:** Based on the verified `lineage-20` device tree (`vbmeta` with `--flags 3`, 100% EROFS dynamic partitions, `ro.adb.secure=0` on `userdebug`).
 
-## Verified Status
+## Bring-Up Status
 
-- [x] SELinux `Enforcing`
-- [x] 100% EROFS dynamic partitions
-- [x] RIL / Baseband / LTE & VoLTE / IMS
-- [x] Wi-Fi (2.4 / 5 GHz)
-- [x] Bluetooth & SCO audio
-- [x] Audio & Dolby Atmos
-- [x] Moto Camera 4 (6 camera devices)
-- [x] Hardware Media C2 (encoder & decoder)
-- [x] Fingerprint (Chipone) & GateKeeper
-- [x] 31/31 Sensors & Auto-Brightness
-- [x] FM Radio
-- [x] MotoActions
+- [x] Device tree adapted from verified `lineage-20` base
+- [ ] First compilation verified on `spark-13`
+- [ ] First boot & SELinux `Enforcing` verified on hardware
 
 ## Installation
 
