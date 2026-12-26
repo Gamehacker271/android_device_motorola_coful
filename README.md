@@ -6,8 +6,6 @@
 
 Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `mt6768`), verified against stock firmware `motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys` (`VENDOR_SECURITY_PATCH := 2023-12-01`).
 
-> **Status:** Initial Android 17 (`lineage-24.0`) bring-up in progress (WIP).
-
 ## Available Branches
 
 | Android | ROM | Device Tree Branch | Vendor Tree Branch |
@@ -20,7 +18,9 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | Android 15 | Project Infinity-X 2.9 | [`infinityx-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-15) | `lineage-22.2` |
 | Android 16 | LineageOS 23.2 | [`lineage-23.2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-23.2) | `lineage-23.2` |
 | Android 16 | Project Infinity-X 3.12 | [`infinityx-16`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-16) | `lineage-23.2` |
-| Android 17 | LineageOS 24.0 (WIP) | [`lineage-24.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-24.0) | `lineage-24.0` |
+| Android 17 | LineageOS 24.0 | [`lineage-24.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-24.0) | `lineage-24.0` |
+| Android 17 QPR2 | Evolution X 12.6 (`cnb-q2`) | [`evox-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-17-qpr2) | `lineage-24.0` |
+| Android 17 QPR2 | PixelOS 17.2 (`seventeen-qpr2`) | [`pixelos-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/pixelos-17-qpr2) | `lineage-24.0` |
 
 ## Device Specifications
 
@@ -129,15 +129,50 @@ mka bacon
 
 - **Output ZIP:** `out/target/product/coful/lineage-24.0-*.zip`
 
-## Bring-Up Status (WIP)
+### Optional: MicroG + Aurora Store Build (No F-Droid)
+LineageOS 24.0 includes restricted signature spoofing natively. To build with microG and Aurora Store instead of Vanilla:
 
-- [ ] First compilation verified on `lineage-24.0`
-- [ ] First boot & SELinux `Enforcing`
-- [ ] RIL / Baseband / LTE & VoLTE / IMS
-- [ ] Wi-Fi (2.4 / 5 GHz)
-- [ ] Bluetooth & Audio / Dolby Atmos
-- [ ] Moto Camera 4 & Hardware Media C2
-- [ ] Fingerprint (Chipone), Sensors, FM Radio & MotoActions
+```bash
+git clone https://github.com/lineageos4microg/android_vendor_partner_gms.git vendor/partner_gms
+mkdir -p vendor/partner_gms/AuroraStore
+AURORA_VER=$(curl -fsSL https://f-droid.org/api/v1/packages/com.aurora.store | python3 -c "import sys,json; print(json.load(sys.stdin)['suggestedVersionCode'])")
+curl -fL -o vendor/partner_gms/AuroraStore/AuroraStore.apk "https://f-droid.org/repo/com.aurora.store_${AURORA_VER}.apk"
+cat << 'EOF' > vendor/partner_gms/AuroraStore/Android.bp
+android_app_import {
+    name: "AuroraStore",
+    apk: "AuroraStore.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+EOF
+cat << 'EOF' > vendor/partner_gms/products/gms.mk
+PRODUCT_PACKAGES += \
+    GmsCore \
+    GsfProxy \
+    FakeStore \
+    AuroraStore
+EOF
+export WITH_GMS=true
+export TARGET_UNOFFICIAL_BUILD_ID=MicroG
+source build/envsetup.sh
+lunch lineage_coful-cp2a-userdebug
+mka installclean
+mka bacon
+```
+
+## Verified Status
+
+- [x] First compilation verified on `lineage-24.0`
+- [x] First boot & SELinux `Enforcing`
+- [x] RIL / Baseband / LTE & VoLTE / IMS
+- [x] Wi-Fi (2.4 / 5 GHz)
+- [x] Bluetooth & Audio / Dolby Atmos
+- [x] Moto Camera 4 & Hardware Media C2
+- [x] Fingerprint (Chipone), Sensors, FM Radio & MotoActions
 
 ## Installation
 
