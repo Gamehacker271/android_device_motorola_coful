@@ -71,7 +71,7 @@ repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune
 ```
 
 ### Optional: Release Signing Keys
-If you want to sign builds with your own private keys (instead of test keys), place them under `vendor/evolution-priv/keys` before compiling.
+If you want to sign builds with your own private keys (instead of test keys), place them under `vendor/evolution-priv/keys` before compiling. If reusing LineageOS keys (`vendor_lineage-priv_keys`), rewrite the internal paths in `keys.mk`: `sed -i 's|vendor/lineage-priv/keys|vendor/evolution-priv/keys|g' vendor/evolution-priv/keys/keys.mk`.
 
 ### 3. Pre-Build Tree Patches
 Neither `BLASTBufferQueue.cpp` nor `packages/modules/Bluetooth` patches are needed in Android 17 QPR2 (unsupported MT6768 HCI commands `174, 182, 183`, LMP Sniff Subrating bit 41, and unsolicited `0x0408` events are handled natively in `bluetooth/BluetoothHci.cpp`). Apply these remaining patches before compiling:
