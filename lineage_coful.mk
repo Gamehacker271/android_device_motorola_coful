@@ -17,6 +17,15 @@ WITH_ADB_INSECURE := true
 endif
 
 # Inherit some common Lineage stuff.
+# Default GApps / Core GApps configuration
+WITH_GMS ?= true
+TARGET_CORE_GMS := true
+
+# Optional microG + Aurora Store (no F-Droid) via vendor/partner_gms
+ifeq ($(WITH_COFUL_MICROG),true)
+$(call inherit-product-if-exists, vendor/partner_gms/products/gms.mk)
+endif
+
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 PRODUCT_NAME := lineage_coful
