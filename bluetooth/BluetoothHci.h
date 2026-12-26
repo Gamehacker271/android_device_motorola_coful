@@ -20,6 +20,8 @@
 #include <aidl/android/hardware/bluetooth/BnBluetoothHci.h>
 #include <aidl/android/hardware/bluetooth/IBluetoothHciCallbacks.h>
 
+#include <atomic>
+#include <memory>
 #include <string>
 
 #include "h4_protocol.h"
@@ -48,6 +50,7 @@ class BluetoothHci : public BnBluetoothHci {
     std::shared_ptr<IBluetoothHciCallbacks> mCb = nullptr;
 
     std::shared_ptr<BluetoothDeathRecipient> mDeathRecipient;
+    std::shared_ptr<std::atomic<int>> mPendingCancelCount = std::make_shared<std::atomic<int>>(0);
 
     [[nodiscard]] ndk::ScopedAStatus send(::android::hardware::bluetooth::hci::PacketType type,
                                           const std::vector<uint8_t>& packet);

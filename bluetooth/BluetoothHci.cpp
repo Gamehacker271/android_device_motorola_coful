@@ -140,6 +140,9 @@ ndk::ScopedAStatus BluetoothHci::initialize(const std::shared_ptr<IBluetoothHciC
         return ndk::ScopedAStatus::ok();
     }
 
+    mPendingCancelCount->store(0, std::memory_order_relaxed);
+    std::shared_ptr<std::atomic<int>> pending_cancel = mPendingCancelCount;
+
     bool rc = VendorInterface::Initialize(
             [cb](bool status) {
                 cb->initializationComplete(status ? Status::SUCCESS
@@ -148,7 +151,7 @@ ndk::ScopedAStatus BluetoothHci::initialize(const std::shared_ptr<IBluetoothHciC
             [](const std::vector<uint8_t>&) { LOG_ALWAYS_FATAL("Unexpected command!"); },
             [cb](const std::vector<uint8_t>& raw_acl) { cb->aclDataReceived(raw_acl); },
             [cb](const std::vector<uint8_t>& raw_sco) { cb->scoDataReceived(raw_sco); },
-            [cb](const std::vector<uint8_t>& raw_event) {
+            [cb, pending_cancel](const std::vector<uint8_t>& raw_event) {
                 if (raw_event.size() >= 70 && raw_event[0] == 0x0e &&
                     raw_event[3] == 0x02 && raw_event[4] == 0x10 && raw_event[5] == 0x00) {
                     std::vector<uint8_t> patched = raw_event;
@@ -163,6 +166,17 @@ ndk::ScopedAStatus BluetoothHci::initialize(const std::shared_ptr<IBluetoothHciC
                           raw_event[6 + 18], patched[6 + 18]);
                     cb->hciEventReceived(patched);
                     return;
+                }
+                if (raw_event.size() >= 5 && raw_event[0] == 0x0e &&
+                    raw_event[3] == 0x08 && raw_event[4] == 0x04) {
+                    int prev = pending_cancel->load(std::memory_order_acquire);
+                    while (prev > 0 && !pending_cancel->compare_exchange_weak(
+                                               prev, prev - 1, std::memory_order_acq_rel)) {
+                    }
+                    if (prev <= 0) {
+                        ALOGW("Dropping unsolicited CommandComplete for CREATE_CONNECTION_CANCEL (0x0408)");
+                        return;
+                    }
                 }
                 cb->hciEventReceived(raw_event);
             },
@@ -203,6 +217,7 @@ ndk::ScopedAStatus BluetoothHci::close() {
     ALOGI("%s: HalState set moving to CLOSING", __func__);
     mDeathRecipient->UnlinkToDeath(mCb);
     mCb = nullptr;
+    mPendingCancelCount->store(0, std::memory_order_relaxed);
     VendorInterface::Shutdown();
     {
         std::lock_guard<std::mutex> guard(mStateMutex);
@@ -213,6 +228,9 @@ ndk::ScopedAStatus BluetoothHci::close() {
 }
 
 ndk::ScopedAStatus BluetoothHci::sendHciCommand(const std::vector<uint8_t>& packet) {
+    if (packet.size() >= 2 && packet[0] == 0x08 && packet[1] == 0x04) {
+        mPendingCancelCount->fetch_add(1, std::memory_order_acq_rel);
+    }
     return send(PacketType::COMMAND, packet);
 }
 
