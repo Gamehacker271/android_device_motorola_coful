@@ -80,6 +80,19 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | Android 17 | LineageOS 24.0 | [`lineage-24.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-24.0) | `lineage-24.0` |
 | Android 17 QPR2 | Evolution X 12.6 (`cnb-q2`) | [`evox-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-17-qpr2) | `lineage-24.0` |
 | Android 17 QPR2 | PixelOS 17.2 (`seventeen-qpr2`) | [`pixelos-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/pixelos-17-qpr2) | `lineage-24.0` |
+| Android 17 | crDroid 13 (`17.0`) | [`crdroid-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/crdroid-13) | `lineage-24.0` |
+| Android 17 | Project Infinity-X 17 (`17`) | [`infinityx-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-17) | `lineage-24.0` |
+| Android 17 QPR2 | RisingOS-Revived 17 QPR2 (`seventeen-qpr2`) | [`rising-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/rising-17-qpr2) | `lineage-24.0` |
+| Android 17 | DerpFest 17 (`17`) | [`derpfest-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/derpfest-17) | `lineage-24.0` |
+| Android 17 | AxionAOSP 17 (`lineage-24.0`) | [`axion-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/axion-17) | `lineage-24.0` |
+| Android 17 | WitAqua 17.0 (`17.0`) | [`witaqua-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/witaqua-17) | `lineage-24.0` |
+| Android 17 | MistOS 17.0 (`17.0`) | [`mistos-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/mistos-17) | `lineage-24.0` |
+| Android 17 | LMODroid 8.0 (`seventeen-qpr0`) | [`lmodroid-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lmodroid-17) | `lineage-24.0` |
+| Android 17 | /e/OS A17 (`a17`) | [`eos-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/eos-17) | `lineage-24.0` |
+| Android 17 | iodéOS 8 (`v8-staging`) | [`iode-8`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/iode-8) | `lineage-24.0` |
+| Android 17 | BaikalOS 17.0 (`17.0`) | [`baikalos-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/baikalos-17) | `lineage-24.0` |
+| Android 17 | ProjectSakura 17 (`17`) | [`sakura-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/sakura-17) | `lineage-24.0` |
+| Android 17 | SuperiorOS 17.0 (`17.0`) | [`superior-17`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/superior-17) | `lineage-24.0` |
 
 ## Device Specifications
 
