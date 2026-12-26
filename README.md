@@ -105,6 +105,34 @@ sed -i 's/if (mMetricsEnabled || mNoteOpsEnabled)/if (mRingbufFd != null \&\& (m
 # Kernel 4.19 compat (Android 17 QPR2): drop Linux 5.7+ cgroup2 "memory_recursiveprot" mount option
 sed -i 's/"memory_recursiveprot"/nullptr/' system/core/libprocessgroup/setup/cgroup_map_write.cpp
 
+# Android 17 QPR2 compat: disable optimize_signaled_fence in LayerSnapshot.cpp (avoids SurfaceFlinger abort)
+sed -i 's/FlagManager::getInstance().optimize_signaled_fence()/false/' frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshot.cpp
+
+# Android 17 QPR2 vendor compat: export non-const unwindstack::Elf::GetRelPc alias for stock MTK libudf.so (camerahalserver)
+cat << 'EOF' >> system/unwinding/libunwindstack/Elf.cpp
+
+#if defined(__ANDROID__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wreserved-identifier"
+#pragma clang diagnostic ignored "-Wmissing-declarations"
+// Android 17 QPR2 vendor compat: stock MTK libudf.so expects non-const Elf::GetRelPc
+#if defined(__LP64__)
+extern "C" __attribute__((visibility("default"))) uint64_t
+_ZN11unwindstack3Elf8GetRelPcEmPNS_7MapInfoE(const unwindstack::Elf* self, uint64_t pc,
+                                             unwindstack::MapInfo* map_info) {
+  return self->GetRelPc(pc, map_info);
+}
+#else
+extern "C" __attribute__((visibility("default"))) uint64_t
+_ZN11unwindstack3Elf8GetRelPcEyPNS_7MapInfoE(const unwindstack::Elf* self, uint64_t pc,
+                                             unwindstack::MapInfo* map_info) {
+  return self->GetRelPc(pc, map_info);
+}
+#endif
+#pragma clang diagnostic pop
+#endif
+EOF
+
 # IMS/VoLTE MTK compat: restore TelephonyMetrics stub
 cat << 'EOF' > frameworks/opt/telephony/src/java/com/android/internal/telephony/metrics/TelephonyMetrics.java
 package com.android.internal.telephony.metrics;
