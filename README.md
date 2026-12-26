@@ -79,6 +79,9 @@ Neither `BLASTBufferQueue.cpp` nor `packages/modules/Bluetooth` patches are need
 ```bash
 rm -rf hardware/mediatek/aidl/vibrator
 
+# Upstream EvoX cnb-q2 fix: commit a185b4f7 references undeclared kP010Venus (0x7FA30C0A = HAL_PIXEL_FORMAT_YCbCr_420_P010_VENUS)
+sed -i 's/kP010Venus/0x7FA30C0A/g' frameworks/native/libs/nativewindow/AHardwareBuffer.cpp
+
 # Relax strict kernel 5.4 / 5.10 / 5.15 / 6.1 checks in NetBpfLoad and BpfHandler (kernel 4.19 compatibility)
 sed -i '/Android 25Q2 requires kernel 5.4/{s/ALOGE/ALOGW/;n;/return 6;/d}' packages/modules/Connectivity/bpf/loader/NetBpfLoad.cpp
 sed -i '/Android 25Q4 requires kernel 5.10/{s/ALOGE/ALOGW/;n;/return 7;/d}' packages/modules/Connectivity/bpf/loader/NetBpfLoad.cpp
