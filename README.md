@@ -133,6 +133,11 @@ mka bacon
 - **Output ZIP:** `out/target/product/coful/iode-6.*.zip`
 - **Notes:** Based on the verified `lineage-22.2` device tree (`vbmeta` with `--flags 3`, 100% EROFS dynamic partitions, `ro.adb.secure=0` on `userdebug`).
 
+## Build Variants (microG Native)
+
+- **microG (default / built-in):** This privacy-focused ROM ships **microG** and its app store natively from upstream (no `vendor/partner_gms` setup or extra flags required).
+- **Google GApps:** Not supported by upstream design.
+
 ## Bring-Up Status
 
 - [x] Device tree adapted from verified `lineage-22.2` base
