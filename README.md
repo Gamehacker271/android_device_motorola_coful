@@ -1,10 +1,10 @@
-# LineageOS 21.0 (Android 14 QPR3 / AP2A) Device Tree for Motorola Moto G31 (`coful` / `cofud`)
+# OrionOS 14 (`14.0` / Android 14) Device Tree for Motorola Moto G31 (`coful` / `cofud`)
 
 <p align="center">
   <img src=".github/coful.jpg" alt="Motorola Moto G31 (coful / cofud)" width="600" />
 </p>
 
-Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `mt6768`), verified against stock firmware `motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys` (`VENDOR_SECURITY_PATCH := 2023-12-01`).
+Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `mt6768`), adapted from `lineage-21` for **OrionOS 14** (`14.0`) and verified against stock firmware `motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys` (`VENDOR_SECURITY_PATCH := 2023-12-01`).
 
 ## Available Branches
 
@@ -73,7 +73,7 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | LineageOS MediaTek SEPolicy | [`LineageOS/android_device_mediatek_sepolicy_vndr`](https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr) | `lineage-21` |
 | LineageOS Motorola Hardware | [`LineageOS/android_hardware_motorola`](https://github.com/LineageOS/android_hardware_motorola) | `lineage-21` |
 
-## Build Instructions (`lineage-21`)
+## Build Instructions (`orion-14`)
 
 ### Prerequisites
 - Linux build host with `repo` and `git-lfs` installed (`git lfs install`).
@@ -81,12 +81,13 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 ### 1. Initialize Workspace & Local Manifest
 ```bash
 mkdir -p ~/coful && cd ~/coful
-repo init -u https://github.com/LineageOS/android.git -b lineage-21.0 --git-lfs
+repo init -u https://github.com/OrionOS-prjkt/android.git -b 14.0 --git-lfs
 mkdir -p .repo/local_manifests
 curl -fL -o .repo/local_manifests/coful.xml \
-  https://raw.githubusercontent.com/Gamehacker271/android_device_motorola_coful/lineage-21/local_manifests/coful.xml
+  https://raw.githubusercontent.com/Gamehacker271/android_device_motorola_coful/orion-14/local_manifests/coful.xml
 ```
 
+> **Note:** `coful.xml` defines the `gitlab` remote only because OrionOS already defines `github`.
 > **Note on Moto Camera 4 (`vendor/motorola/motcamera`):** `local_manifests/coful.xml` automatically fetches stock Moto Camera 4 via Git LFS. If you prefer to build without it (falling back to the ROM's default camera app), remove the `vendor_motorola_motcamera` line from `.repo/local_manifests/coful.xml` before running `repo sync`.
 
 ### 2. Sync Sources
@@ -100,27 +101,19 @@ If you want to sign builds with your own private keys (instead of test keys), pl
 ### 3. Build ROM
 ```bash
 source build/envsetup.sh
-lunch lineage_coful-ap2a-userdebug
-mka bacon
+lunch orion_coful-ap2a-userdebug
+mka space
 ```
 
-- **Output ZIP:** `out/target/product/coful/lineage-21.0-*.zip`
+- **Output ZIP:** `out/target/product/coful/OrionOS-14.1-*.zip`
 - **Important:** Do **not** use `eng` builds on Android 14 (disables dexpreopt and selects `libartd`).
+- **Notes:** Based on the verified `lineage-21` device tree (`vbmeta` with `--flags 3`, 100% EROFS dynamic partitions, `ro.adb.secure=0` on `userdebug`).
 
-## Verified Status
+## Bring-Up Status
 
-- [x] SELinux `Enforcing`
-- [x] 100% EROFS dynamic partitions
-- [x] RIL / Baseband / LTE & VoLTE / IMS
-- [x] Wi-Fi (2.4 / 5 GHz)
-- [x] Bluetooth & SCO audio
-- [x] Audio & Dolby Atmos
-- [x] Moto Camera 4 (6 camera devices)
-- [x] Hardware Media C2 (encoder & decoder)
-- [x] Fingerprint (Chipone) & GateKeeper
-- [x] 31/31 Sensors & Auto-Brightness
-- [x] FM Radio
-- [x] MotoActions
+- [x] Device tree adapted from verified `lineage-21` base
+- [ ] First compilation verified on `orion-14`
+- [ ] First boot & SELinux `Enforcing` verified on hardware
 
 ## Installation
 

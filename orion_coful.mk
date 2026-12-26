@@ -19,7 +19,7 @@ endif
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-PRODUCT_NAME := lineage_coful
+PRODUCT_NAME := orion_coful
 PRODUCT_DEVICE := coful
 PRODUCT_MANUFACTURER := motorola
 PRODUCT_BRAND := motorola

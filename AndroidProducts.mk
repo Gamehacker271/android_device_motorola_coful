@@ -5,9 +5,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_coful.mk
+    $(LOCAL_DIR)/orion_coful.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_coful-user \
-    lineage_coful-userdebug \
-    lineage_coful-eng
+    orion_coful-user \
+    orion_coful-userdebug \
+    orion_coful-eng
