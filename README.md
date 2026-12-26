@@ -174,6 +174,10 @@ mka bacon
 - [x] Moto Camera 4 & Hardware Media C2
 - [x] Fingerprint (Chipone), Sensors, FM Radio & MotoActions
 
+## Known Issues
+
+- **Moto Camera 4 Slow Motion (`120fps` SMVR):** Recording slow-motion video freezes `camerahalserver` (`P2SMNode` / `fpipe.p2g.tuning` buffer pool timeout) until the camera HAL restarts. Normal photo and video recording work fine.
+
 ## Installation
 
 - **Prerequisites:** Unlocked bootloader and **stock Android 12 firmware base** (`S3RWBS32.125-29-2-4-3` or equivalent).
