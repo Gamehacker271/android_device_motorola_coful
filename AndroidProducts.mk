@@ -5,9 +5,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_coful.mk
+    $(LOCAL_DIR)/superior_coful.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_coful-user \
-    lineage_coful-userdebug \
-    lineage_coful-eng
+    superior_coful-user \
+    superior_coful-userdebug \
+    superior_coful-eng
