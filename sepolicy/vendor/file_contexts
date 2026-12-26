@@ -1,6 +1,7 @@
 # Motorola Moto G31 (coful / cofud) vendor file contexts
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-focalservice    u:object_r:hal_fingerprint_default_exec:s0
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service-chipone u:object_r:hal_fingerprint_default_exec:s0
+/vendor/bin/hw/android\.hardware\.bluetooth-service\.coful                     u:object_r:mtk_hal_bluetooth_exec:s0
 /vendor/bin/hw/vendor\.dolby\.hardware\.dms@2\.0-service                       u:object_r:hal_dms_default_exec:s0
 /vendor/bin/hw/vendor\.dolby\.media\.c2@1\.0-service                           u:object_r:mediacodec_exec:s0
 /vendor/bin/hw/motorola\.hardware\.camera\.imgtuner@1\.0-service               u:object_r:hal_camera_default_exec:s0
