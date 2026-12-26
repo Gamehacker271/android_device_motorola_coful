@@ -228,6 +228,121 @@ mka evolution
 
 - **Output ZIP:** `out/target/product/coful/EvolutionX-17.0-*.zip`
 
+## Build Variants (Core GApps + Gboard / Vanilla / microG)
+
+### 1. Core GApps + Gboard (default)
+Core/Pico GApps (`WITH_GMS ?= true`, `TARGET_USES_PICO_GAPPS := true`) is enabled by default in `lineage_coful.mk`. The hardware-verified `vendor/gms/gms_pico.mk` heredoc in Step 3 keeps only GMS Core, Play Store, Gboard (`LatinIMEGooglePrebuilt`), SetupWizard, WebView, and essential services.
+
+```bash
+cat << 'EOF' > vendor/gms/gms_pico.mk
+# Core GApps for Evolution X 12.6 (GMS Core + Play Store + essential system services only)
+DISABLE_DEXPREOPT_CHECK := true
+
+PRODUCT_PACKAGES += \
+    com.google.android.gmssystem.prodvic
+
+# Essential WebView, Gboard & Theme stubs
+PRODUCT_PACKAGES += \
+    LatinIMEGooglePrebuilt \
+    PixelThemesStub2026 \
+    TrichromeLibrary \
+    TrichromeLibrary-Stub \
+    WebViewGoogle \
+    WebViewGoogle-Stub
+
+# Core GMS priv-apps & Play Store
+PRODUCT_PACKAGES += \
+    ConfigUpdater \
+    GoogleRestorePrebuilt-v1054408 \
+    PartnerSetupPrebuilt \
+    Phonesky \
+    PrebuiltPixelCoreServices \
+    SettingsIntelligenceGooglePrebuilt \
+    SetupWizardPrebuilt_cd1a \
+    VerifierPrebuiltClassic
+
+# Core system / system_ext GMS services & Launcher
+PRODUCT_PACKAGES += \
+    GoogleExtShared \
+    DocumentsUIGoogle \
+    GooglePackageInstaller \
+    GoogleFeedback \
+    GoogleServicesFramework \
+    MoseyApp \
+    NexusLauncherRelease \
+    SetupWizardPixelPrebuilt_cd1a \
+    StorageManagerGoogle \
+    WallpaperPickerGoogleRelease
+
+# PrebuiltGmsCore
+PRODUCT_PACKAGES += \
+    PrebuiltGmsCoreVic_AdsDynamite \
+    PrebuiltGmsCoreVic_CronetDynamite \
+    PrebuiltGmsCoreVic_DynamiteLoader \
+    PrebuiltGmsCoreVic_DynamiteModulesA \
+    PrebuiltGmsCoreVic_DynamiteModulesC \
+    PrebuiltGmsCoreVic_GoogleCertificates \
+    PrebuiltGmsCoreVic_MapsDynamite \
+    PrebuiltGmsCoreVic_MeasurementDynamite \
+    AndroidPlatformServices
+
+$(call inherit-product, vendor/gms/product/blobs/product_blobs.mk)
+$(call inherit-product, vendor/gms/system/blobs/system_blobs.mk)
+$(call inherit-product, vendor/gms/system_ext/blobs/system-ext_blobs.mk)
+EOF
+```
+
+```bash
+source build/envsetup.sh
+lunch lineage_coful-cp4a-userdebug
+mka evolution
+```
+
+### 2. Vanilla (no GApps)
+```bash
+export WITH_GMS=false
+source build/envsetup.sh
+lunch lineage_coful-cp4a-userdebug
+mka installclean
+mka evolution
+```
+
+### 3. microG + Aurora Store (no F-Droid)
+Uses `WITH_COFUL_MICROG=true` (isolated from upstream `WITH_GMS` / `WITH_MICROG` flags):
+
+```bash
+git clone https://github.com/lineageos4microg/android_vendor_partner_gms.git vendor/partner_gms
+mkdir -p vendor/partner_gms/AuroraStore
+AURORA_VER=$(curl -fsSL https://f-droid.org/api/v1/packages/com.aurora.store | python3 -c "import sys,json; print(json.load(sys.stdin)['suggestedVersionCode'])")
+curl -fL -o vendor/partner_gms/AuroraStore/AuroraStore.apk "https://f-droid.org/repo/com.aurora.store_${AURORA_VER}.apk"
+cat << 'EOF' > vendor/partner_gms/AuroraStore/Android.bp
+android_app_import {
+    name: "AuroraStore",
+    apk: "AuroraStore.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+EOF
+cat << 'EOF' > vendor/partner_gms/products/gms.mk
+PRODUCT_PACKAGES += \
+    GmsCore \
+    GsfProxy \
+    FakeStore \
+    AuroraStore
+EOF
+export WITH_GMS=false
+export WITH_COFUL_MICROG=true
+export TARGET_UNOFFICIAL_BUILD_ID=MicroG
+source build/envsetup.sh
+lunch lineage_coful-cp4a-userdebug
+mka installclean
+mka evolution
+```
+
 ## Verified Status
 
 - [x] First compilation verified on `evox-17-qpr2`
