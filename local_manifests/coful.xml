@@ -12,6 +12,12 @@
     <linkfile src="README" dest="external/chromium-webview/README" />
   </project>
 
+  <!-- Pin ContactsProvider & Mms before 2025/2026 ASB commits incompatible with AlphaDroid 13's frozen Nov-2023 frameworks/base -->
+  <remove-project name="LineageOS/android_packages_providers_ContactsProvider" />
+  <project path="packages/providers/ContactsProvider" name="LineageOS/android_packages_providers_ContactsProvider" groups="pdk-cw-fs,pdk-fs" remote="github" revision="41edc60825cbe5f95e1f7d5646481a19b0fafbd9" upstream="lineage-20.0" />
+  <remove-project name="LineageOS/android_packages_services_Mms" />
+  <project path="packages/services/Mms" name="LineageOS/android_packages_services_Mms" groups="pdk-cw-fs,pdk-fs" remote="github" revision="0cc94f1ad63e6a821888784dd1c5aa945f2c4202" upstream="lineage-20.0" />
+
   <!-- Device Tree & Proprietary Vendor Tree -->
   <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="alphadroid-13" />
   <project name="Gamehacker271/proprietary_vendor_motorola_coful" path="vendor/motorola/coful" remote="github" revision="lineage-20" />
