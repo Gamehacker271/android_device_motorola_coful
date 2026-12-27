@@ -83,7 +83,14 @@ repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune
 ### Optional: Release Signing Keys
 If you want to sign builds with your own private keys (instead of test keys), place them under `vendor/lineage-priv/keys` before compiling.
 
-### 3. Build ROM
+### 3. Pre-Build Fix (Unused QCOM SoftAP Shim)
+`hardware/motorola/libqsap_shim` is a Qualcomm-only shim requiring `libqsap_sdk` (unused on MediaTek `mt6768`). Remove it before compiling:
+
+```bash
+rm -rf hardware/motorola/libqsap_shim
+```
+
+### 4. Build ROM
 ```bash
 source build/envsetup.sh
 lunch lineage_coful-userdebug
