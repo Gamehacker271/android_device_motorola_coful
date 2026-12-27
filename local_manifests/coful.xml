@@ -3,6 +3,14 @@
   <!-- Remotes -->
   <remote name="gitlab" fetch="https://gitlab.com" />
 
+  <!-- Fix dangling chromium-webview Android.mk symlink (renamed to os_pickup.mk upstream) -->
+  <remove-project name="LineageOS/android_external_chromium-webview_patches" />
+  <project path="external/chromium-webview/patches" name="LineageOS/android_external_chromium-webview_patches" groups="pdk" remote="github" revision="main">
+    <linkfile src="os_pickup.mk" dest="external/chromium-webview/Android.mk" />
+    <linkfile src="CleanSpec.mk" dest="external/chromium-webview/CleanSpec.mk" />
+    <linkfile src="README" dest="external/chromium-webview/README" />
+  </project>
+
   <!-- Device Tree & Proprietary Vendor Tree -->
   <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="havoc-13" />
   <project name="Gamehacker271/proprietary_vendor_motorola_coful" path="vendor/motorola/coful" remote="github" revision="lineage-20" />
