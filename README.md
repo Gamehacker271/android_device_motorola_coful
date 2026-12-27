@@ -105,7 +105,6 @@ android_app_import {
     name: "AuroraStore",
     apk: "AuroraStore.apk",
     presigned: true,
-    preprocessed: true,
     product_specific: true,
     dex_preopt: {
         enabled: false,
