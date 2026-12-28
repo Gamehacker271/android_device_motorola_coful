@@ -212,3 +212,6 @@ $(call inherit-product-if-exists, vendor/motorola/coful/coful-vendor.mk)
 
 # Inherit optional stock Moto Camera 4 (hosted separately on GitLab)
 $(call inherit-product-if-exists, vendor/motorola/motcamera/motcamera.mk)
+
+# Inherit AppScaler per-app resolution downscaling priv-app (/product/priv-app)
+$(call inherit-product-if-exists, packages/apps/AppScaler/appscaler.mk)
