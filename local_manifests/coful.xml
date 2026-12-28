@@ -14,4 +14,7 @@
 
   <!-- PixelOS Motorola Hardware (MotoActions) -->
   <project name="PixelOS-AOSP/android_hardware_motorola" path="hardware/motorola" remote="github" revision="seventeen-qpr2" />
+
+  <!-- AppScaler (Per-app resolution downscaling priv-app in /product) -->
+  <project name="Gamehacker271/AppScaler" path="packages/apps/AppScaler" remote="github" revision="aosp-tree" />
 </manifest>
