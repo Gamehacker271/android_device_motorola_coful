@@ -30,4 +30,7 @@
   <!-- LineageOS Motorola Hardware (MotoActions) & FM Radio -->
   <project name="LineageOS/android_hardware_motorola" path="hardware/motorola" remote="github" revision="lineage-22.2" />
   <project name="LineageOS/android_packages_apps_FMRadio" path="packages/apps/FMRadio" remote="github" revision="lineage-22.2" />
+
+  <!-- AppScaler (Per-app resolution downscaling priv-app in /product) -->
+  <project name="Gamehacker271/AppScaler" path="packages/apps/AppScaler" remote="github" revision="aosp-tree" />
 </manifest>
