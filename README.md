@@ -142,15 +142,7 @@ rm -rf hardware/mediatek/aidl/vibrator
 sed -i '/Android 25Q2 requires kernel 5.4/{s/ALOGE/ALOGW/;n;/return 6;/d}' packages/modules/Connectivity/bpf/loader/NetBpfLoad.cpp
 sed -i -E 's|return (Status|Error)\(\) << "25Q2\+ platform with kernel version < 5\.4\.0 is unsupported";|// 4.19 compat: allow < 5.4.0|; s|return Status\("25Q2\+ platform with kernel version < 5\.4\.0 is unsupported"\);|// 4.19 compat: allow < 5.4.0|' packages/modules/Connectivity/bpf/netd/BpfHandler.cpp
 
-# Kernel 4.19 compat: fallback to epoll_wait when epoll_pwait2 (Linux 5.11+) returns ENOSYS in BLASTBufferQueue
-python3 -c '
-p="frameworks/native/libs/gui/BLASTBufferQueue.cpp"
-s=open(p).read()
-old="        eventCount = epoll_pwait2(mEpollFd.get(), &event, 1 /*maxevents*/,\n                                  timespec ? &(*timespec) : nullptr, nullptr /*sigmask*/);"
-new=old+"\n        if (eventCount == -1 && errno == ENOSYS) {\n            int timeoutMs = timeout < 0 ? -1 : (timeout >= 2147483647000000LL ? 2147483647 : static_cast<int>((timeout + 999999) / 1000000));\n            eventCount = epoll_wait(mEpollFd.get(), &event, 1 /*maxevents*/, timeoutMs);\n        }"
-if old in s and "errno == ENOSYS" not in s:
-    open(p,"w").write(s.replace(old, new, 1))
-'
+# Note: epoll_pwait2 (syscall 441) is natively backported in KernelOSS (Build #16+), so BLASTBufferQueue.cpp no longer needs patching.
 
 # IMS/VoLTE MTK compat: restore TelephonyMetrics stub removed in Android 16 (required by ImsService.apk)
 cat << 'EOF' > frameworks/opt/telephony/src/java/com/android/internal/telephony/metrics/TelephonyMetrics.java
