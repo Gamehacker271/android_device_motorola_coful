@@ -241,3 +241,8 @@ $(call inherit-product-if-exists, vendor/motorola/motcamera/motcamera.mk)
 
 # Inherit AppScaler per-app resolution downscaling priv-app (/product/priv-app)
 $(call inherit-product-if-exists, packages/apps/AppScaler/appscaler.mk)
+
+# LunarisDolby UI (drives stock Motorola libswdap / vendor.dolby.hardware.dms@2.0)
+PRODUCT_PACKAGES += \
+    LunarisDolby
+
