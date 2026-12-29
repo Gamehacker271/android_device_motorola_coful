@@ -119,10 +119,11 @@ PRODUCT_PACKAGES += \
     vulkan.mt6768_32 \
     vulkan.mt6768_64
 
-# Health HAL
+# Health HAL & Offline Charger
 PRODUCT_PACKAGES += \
     android.hardware.health@2.1-impl \
-    android.hardware.health@2.1-service
+    android.hardware.health@2.1-service \
+    charger
 
 # DRM
 PRODUCT_PACKAGES += \
