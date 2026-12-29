@@ -85,19 +85,23 @@
         <data cmd="PERF_RES_POWERHAL_SCREEN_OFF_STATE" param1="1"></data>
     </scenario>
     <scenario powerhint="MTKPOWER_HINT_UX_MOVE_SCROLLING">
-        <data cmd="PERF_RES_CPUFREQ_MIN_CLUSTER_1" param1="600000"></data>
+        <data cmd="PERF_RES_CPUFREQ_MIN_CLUSTER_1" param1="1162000"></data>
         <data cmd="PERF_RES_CPUFREQ_MAX_CLUSTER_1" param1="2400000"></data>
-        <data cmd="PERF_RES_SCHED_UCLAMP_MIN_TA" param1="25"></data>
+        <data cmd="PERF_RES_SCHED_UCLAMP_MIN_TA" param1="40"></data>
+        <data cmd="PERF_RES_SCHED_PREFER_IDLE_TA" param1="1"></data>
     </scenario>
     <scenario powerhint="MTKPOWER_HINT_UX_SCROLLING">
         <data cmd="PERF_RES_CPUFREQ_MIN_CLUSTER_0" param1="1075000"></data>
         <data cmd="PERF_RES_CPUFREQ_MIN_CLUSTER_1" param1="1162000"></data>
         <data cmd="PERF_RES_CPUFREQ_MAX_CLUSTER_0" param1="3000000"></data>
         <data cmd="PERF_RES_CPUFREQ_MAX_CLUSTER_1" param1="3000000"></data>
-       <data cmd="PERF_RES_SCHED_UCLAMP_MIN_TA" param1="60"></data>
+        <data cmd="PERF_RES_SCHED_UCLAMP_MIN_TA" param1="60"></data>
+        <data cmd="PERF_RES_SCHED_PREFER_IDLE_TA" param1="1"></data>
     </scenario>
     <scenario powerhint="INTERACTION">
         <data cmd="PERF_RES_CPUFREQ_MIN_CLUSTER_0" param1="1500000"></data>
         <data cmd="PERF_RES_CPUFREQ_MIN_CLUSTER_1" param1="1418000"></data>
+        <data cmd="PERF_RES_SCHED_UCLAMP_MIN_TA" param1="40"></data>
+        <data cmd="PERF_RES_SCHED_PREFER_IDLE_TA" param1="1"></data>
     </scenario>
 </SCNTABLE>
