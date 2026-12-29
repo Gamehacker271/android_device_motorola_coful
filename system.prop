@@ -13,13 +13,24 @@ debug.sf.enable_gl_backpressure=0
 debug.renderengine.backend=skiagl
 debug.hwui.renderer=skiagl
 debug.sf.use_phase_offsets_as_durations=1
-debug.sf.late.sf.duration=27600000
-debug.sf.late.app.duration=20000000
-debug.sf.early.sf.duration=27600000
-debug.sf.early.app.duration=20000000
-debug.sf.earlyGl.sf.duration=27600000
-debug.sf.earlyGl.app.duration=20000000
+debug.sf.late.sf.duration=10500000
+debug.sf.late.app.duration=16600000
+debug.sf.early.sf.duration=16600000
+debug.sf.early.app.duration=16600000
+debug.sf.earlyGl.sf.duration=20000000
+debug.sf.earlyGl.app.duration=16600000
 ro.surface_flinger.uclamp.min=512
+
+# LMKD PSI & ART tuning (4 GB RAM + ZRAM)
+ro.lmk.use_psi=true
+ro.lmk.use_minfree_levels=false
+ro.lmk.psi_partial_stall_ms=70
+ro.lmk.psi_complete_stall_ms=700
+ro.lmk.thrashing_limit=100
+ro.lmk.thrashing_limit_decay=10
+ro.lmk.swap_free_low_percentage=15
+ro.lmk.kill_timeout_ms=100
+dalvik.vm.usap_pool_enabled=true
 
 # Telephony / RIL / IMS
 ro.telephony.default_network=9,9
