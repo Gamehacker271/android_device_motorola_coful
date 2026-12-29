@@ -31,6 +31,7 @@ ro.lmk.thrashing_limit_decay=10
 ro.lmk.swap_free_low_percentage=15
 ro.lmk.kill_timeout_ms=100
 dalvik.vm.usap_pool_enabled=true
+ro.charger.enable_suspend=1
 
 # Telephony / RIL / IMS
 ro.telephony.default_network=9,9
