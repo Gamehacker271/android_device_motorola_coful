@@ -145,7 +145,7 @@ repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune
 If you want to sign builds with your own private keys (instead of test keys), place them under `vendor/lineage-priv/keys` before compiling.
 
 ### 3. Pre-Build Tree Patches
-Neither `BLASTBufferQueue.cpp` nor `packages/modules/Bluetooth` patches are needed in Android 17. Apply these required QPR2 kernel `4.19` and MTK IMS patches before compiling:
+Neither `BLASTBufferQueue.cpp` (`epoll_pwait2` is natively backported in KernelOSS Build #16+) nor `packages/modules/Bluetooth` patches are needed in Android 17. Apply these required QPR2 kernel `4.19` and MTK IMS patches before compiling:
 
 ```bash
 # VendorTree ships stock android.hardware.vibrator-service.mediatek; avoid duplicate IVibrator/default VINTF entry
