@@ -72,7 +72,7 @@ ln -sf lineage-priv vendor/infinity-priv
 ```
 
 ### 3. Pre-Build Tree Patches
-Infinity-X 16 already includes the `BpfHandler.cpp` (kernel `4.19`) and `BLASTBufferQueue.cpp` (`epoll_wait_with_timeout`) fixes, and unsupported MT6768 Bluetooth HCI commands are masked natively in `bluetooth/BluetoothHci.cpp`. Apply these remaining 3 patches before compiling:
+Infinity-X 16 already includes the `BpfHandler.cpp` (kernel `4.19`) and `BLASTBufferQueue.cpp` (`epoll_wait_with_timeout`; `epoll_pwait2` is also natively backported in KernelOSS Build #16+) fixes, and unsupported MT6768 Bluetooth HCI commands are masked natively in `bluetooth/BluetoothHci.cpp`. Apply these remaining 3 patches before compiling:
 
 ```bash
 # VendorTree ships stock android.hardware.vibrator-service.mediatek; avoid duplicate IVibrator/default VINTF entry
