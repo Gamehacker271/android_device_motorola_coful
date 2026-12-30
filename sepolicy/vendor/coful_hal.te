@@ -87,3 +87,7 @@ allow platform_app hal_dms_hwservice:hwservice_manager find;
 binder_call(platform_app, hal_dms_default)
 binder_call(hal_dms_default, platform_app)
 get_prop(platform_app, vendor_dolby_prop)
+
+# Silence harmless legacy MTK RIL supplementary-service property probes (persist.ss.*)
+dontaudit rild default_prop:file r_file_perms;
+dontaudit rild default_prop:property_service set;
