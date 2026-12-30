@@ -109,3 +109,7 @@ allow chipinfo vendor_shell_exec:file rx_file_perms;
 # Audio HAL (persist calibration data)
 allow hal_audio_default persist_data_file:dir search;
 allow hal_audio_default persist_data_file:file r_file_perms;
+
+# Silence harmless legacy MTK RIL supplementary-service property probes (persist.ss.*)
+dontaudit rild default_prop:file r_file_perms;
+dontaudit rild default_prop:property_service set;
