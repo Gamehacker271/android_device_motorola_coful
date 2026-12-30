@@ -102,3 +102,7 @@ get_prop(platform_app, vendor_dolby_prop)
 
 # Thermal
 get_prop(thermal_manager, vendor_thermal_prop)
+
+# Silence harmless legacy MTK RIL supplementary-service property probes (persist.ss.*)
+dontaudit rild default_prop:file r_file_perms;
+dontaudit rild default_prop:property_service set;
