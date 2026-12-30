@@ -1,4 +1,4 @@
-# Evolution X 12.6 (Android 17 QPR2 / CP4A) Device Tree for Motorola Moto G31 (`coful` / `cofud`)
+# Synkaeon 1.0 (Android 17 QPR2 / CP4A) Device Tree for Motorola Moto G31 (`coful` / `cofud`)
 
 <p align="center">
   <img src=".github/coful.jpg" alt="Motorola Moto G31 (coful / cofud)" width="600" />
@@ -6,7 +6,7 @@
 
 Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `mt6768`), verified against stock firmware `motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys` (`VENDOR_SECURITY_PATCH := 2023-12-01`).
 
-> **Status:** Initial Evolution X 12.6 (`cnb-q2` / Android 17 QPR2) bring-up branch adapted from verified `lineage-24.0`.
+> **Status:** Initial Synkaeon 1.0 (`cnb` / Android 17 QPR2) bring-up branch adapted from verified `evox-17-qpr2`.
 
 ## Available Branches
 
@@ -23,6 +23,7 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | Android 17 | LineageOS 24.0 | [`lineage-24.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-24.0) | `lineage-24.0` |
 | Android 17 QPR2 | Evolution X 12.6 (`cnb-q2`) | [`evox-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-17-qpr2) | `lineage-24.0` |
 | Android 17 QPR2 | PixelOS 17.2 (`seventeen-qpr2`) | [`pixelos-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/pixelos-17-qpr2) | `lineage-24.0` |
+| Android 17 QPR2 | Synkaeon 1.0 (`cnb`) | [`synkaeon-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/synkaeon-17-qpr2) | `lineage-24.0` |
 
 ## Device Specifications
 
@@ -34,7 +35,7 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | Battery | `5000` mAh (`max_brightness=2047`) |
 | Cameras | Rear: 50 MP + 8 MP (ultrawide) + 2 MP (macro) / Front: 13 MP |
 | Boot & Partitions | Boot Header v2, Recovery-as-Boot (`32 MiB` `boot`, LZMA ramdisk), A/B Dynamic Partitions (`super` `11.0 GiB`, **100% EROFS `lz4hc,9`**) |
-| Kernel | Linux `4.19.191` with EROFS + BakaSU / KernelSU |
+| Kernel | Linux `4.19.191` with EROFS + BakaSU / KernelSU (`epoll_pwait2` backported in KernelOSS Build #16+) |
 | Security / TEE | Trustonic TEE (`vendor.trustonic.tee@1.1-service`), Keymaster 4.1, Gatekeeper 1.0, FBEv2 + Metadata Encryption (`md_udc`) |
 | First API Level | Android 11 (SDK 30), Stock Vendor VNDK 31 (`2023-12-01`) |
 
@@ -48,22 +49,23 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | LineageOS MediaTek Hardware | [`LineageOS/android_hardware_mediatek`](https://github.com/LineageOS/android_hardware_mediatek) | `lineage-24.0` |
 | LineageOS MediaTek SEPolicy | [`LineageOS/android_device_mediatek_sepolicy_vndr`](https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr) | `lineage-24.0` |
 | LineageOS Motorola Hardware | [`LineageOS/android_hardware_motorola`](https://github.com/LineageOS/android_hardware_motorola) | `lineage-24.0` |
+| AppScaler (`product` priv-app) | [`Gamehacker271/AppScaler`](https://github.com/Gamehacker271/AppScaler) | `aosp-tree` |
 
-## Build Instructions (`evox-17-qpr2`)
+## Build Instructions (`synkaeon-17-qpr2`)
 
 ### Prerequisites
 - Linux build host with `repo` and `git-lfs` installed (`git lfs install`).
 
 ### 1. Initialize Workspace & Local Manifest
 ```bash
-mkdir -p ~/coful-evox17 && cd ~/coful-evox17
-repo init -u https://github.com/Evolution-X/manifest -b cnb-q2 --git-lfs
+mkdir -p ~/coful-synkaeon17 && cd ~/coful-synkaeon17
+repo init -u https://github.com/Synkaeon/manifest -b cnb --git-lfs
 mkdir -p .repo/local_manifests
 curl -fL -o .repo/local_manifests/coful.xml \
-  https://raw.githubusercontent.com/Gamehacker271/android_device_motorola_coful/evox-17-qpr2/local_manifests/coful.xml
+  https://raw.githubusercontent.com/Gamehacker271/android_device_motorola_coful/synkaeon-17-qpr2/local_manifests/coful.xml
 ```
 
-> **Note on `gitlab` remote & Moto Camera 4 (`vendor/motorola/motcamera`):** Evolution X's `snippets/evolution.xml` already declares the `gitlab` remote, so `coful.xml` omits it to avoid duplicate remote errors. If you prefer to build without stock Moto Camera 4, remove the `vendor_motorola_motcamera` line from `.repo/local_manifests/coful.xml` before running `repo sync`.
+> **Note on `gitlab` remote & Moto Camera 4 (`vendor/motorola/motcamera`):** Synkaeon's `snippets/synkaeon.xml` already declares the `gitlab` remote, so `coful.xml` omits it to avoid duplicate remote errors. If you prefer to build without stock Moto Camera 4, remove the `vendor_motorola_motcamera` line from `.repo/local_manifests/coful.xml` before running `repo sync`.
 
 ### 2. Sync Sources
 ```bash
@@ -71,16 +73,13 @@ repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune
 ```
 
 ### Optional: Release Signing Keys
-If you want to sign builds with your own private keys (instead of test keys), place them under `vendor/evolution-priv/keys` before compiling. If reusing LineageOS keys (`vendor_lineage-priv_keys`), rewrite the internal paths in `keys.mk`: `sed -i 's|vendor/lineage-priv/keys|vendor/evolution-priv/keys|g' vendor/evolution-priv/keys/keys.mk`.
+If you want to sign builds with your own private keys (instead of test keys), place them under `vendor/synkaeon-priv/keys` before compiling. If reusing LineageOS keys (`vendor_lineage-priv_keys`), rewrite the internal paths in `keys.mk`: `sed -i 's|vendor/lineage-priv/keys|vendor/synkaeon-priv/keys|g' vendor/synkaeon-priv/keys/keys.mk`.
 
 ### 3. Pre-Build Tree Patches
 Neither `BLASTBufferQueue.cpp` (`epoll_pwait2` is natively backported in KernelOSS Build #16+) nor `packages/modules/Bluetooth` patches are needed in Android 17 QPR2 (unsupported MT6768 HCI commands `174, 182, 183`, LMP Sniff Subrating bit 41, and unsolicited `0x0408` events are handled natively in `bluetooth/BluetoothHci.cpp`). Apply these remaining patches before compiling:
 
 ```bash
 rm -rf hardware/mediatek/aidl/vibrator
-
-# Upstream EvoX cnb-q2 fix: commit a185b4f7 references undeclared kP010Venus (0x7FA30C0A = HAL_PIXEL_FORMAT_YCbCr_420_P010_VENUS)
-sed -i 's/kP010Venus/0x7FA30C0A/g' frameworks/native/libs/nativewindow/AHardwareBuffer.cpp
 
 # Relax strict kernel 5.4 / 5.10 / 5.15 / 6.1 checks in NetBpfLoad and BpfHandler (kernel 4.19 compatibility)
 sed -i '/Android 25Q2 requires kernel 5.4/{s/ALOGE/ALOGW/;n;/return 6;/d}' packages/modules/Connectivity/bpf/loader/NetBpfLoad.cpp
@@ -156,11 +155,11 @@ EOF
 ```
 
 ### Optional: Trim Pico GApps to True Core GApps
-Evolution X's smallest built-in tier (`gms_pico.mk`) still includes Chrome, Gboard, Google Dialer/Contacts/Clock/Calculator, VelvetGo, Wellbeing, Android Auto, TalkBack, and TTS. To keep only GMS Core, GSF, Play Store (`Phonesky`), SetupWizard, WebView, essential system services, and the EvoX Launcher, overwrite `vendor/gms/gms_pico.mk` before building:
+Synkaeon's smallest built-in tier (`gms_pico.mk`) still includes Chrome, Gboard, Google Dialer/Contacts/Clock/Calculator, VelvetGo, Wellbeing, Android Auto, TalkBack, and TTS. To keep only GMS Core, GSF, Play Store (`Phonesky`), Gboard (`LatinIMEGooglePrebuilt`), SetupWizard, WebView, essential system services, and `NexusLauncherRelease`, overwrite `vendor/gms/gms_pico.mk` before building:
 
 ```bash
 cat << 'EOF' > vendor/gms/gms_pico.mk
-# Core GApps for Evolution X 12.6 (GMS Core + Play Store + essential system services only)
+# Core GApps for Synkaeon 1.0 (GMS Core + Play Store + Gboard + essential system services only)
 DISABLE_DEXPREOPT_CHECK := true
 
 PRODUCT_PACKAGES += \
@@ -223,79 +222,20 @@ Core/Pico GApps (`TARGET_USES_PICO_GAPPS := true` → `vendor/gms/gms_pico.mk`) 
 ```bash
 source build/envsetup.sh
 lunch lineage_coful-cp4a-userdebug
-mka evolution
+mka synk
 ```
 
-- **Output ZIP:** `out/target/product/coful/EvolutionX-17.0-*.zip`
+- **Output ZIP:** `out/target/product/coful/Synkaeon-17.0-*-coful-1.0-*.zip`
 
 ## Build Variants (Core GApps + Gboard / Vanilla / microG)
 
 ### 1. Core GApps + Gboard (default)
-Core/Pico GApps (`WITH_GMS ?= true`, `TARGET_USES_PICO_GAPPS := true`) is enabled by default in `lineage_coful.mk`. The hardware-verified `vendor/gms/gms_pico.mk` heredoc in Step 3 keeps only GMS Core, Play Store, Gboard (`LatinIMEGooglePrebuilt`), SetupWizard, WebView, and essential services.
-
-```bash
-cat << 'EOF' > vendor/gms/gms_pico.mk
-# Core GApps for Evolution X 12.6 (GMS Core + Play Store + essential system services only)
-DISABLE_DEXPREOPT_CHECK := true
-
-PRODUCT_PACKAGES += \
-    com.google.android.gmssystem.prodvic
-
-# Essential WebView, Gboard & Theme stubs
-PRODUCT_PACKAGES += \
-    LatinIMEGooglePrebuilt \
-    PixelThemesStub2026 \
-    TrichromeLibrary \
-    TrichromeLibrary-Stub \
-    WebViewGoogle \
-    WebViewGoogle-Stub
-
-# Core GMS priv-apps & Play Store
-PRODUCT_PACKAGES += \
-    ConfigUpdater \
-    GoogleRestorePrebuilt-v1054408 \
-    PartnerSetupPrebuilt \
-    Phonesky \
-    PrebuiltPixelCoreServices \
-    SettingsIntelligenceGooglePrebuilt \
-    SetupWizardPrebuilt_cd1a \
-    VerifierPrebuiltClassic
-
-# Core system / system_ext GMS services & Launcher
-PRODUCT_PACKAGES += \
-    GoogleExtShared \
-    DocumentsUIGoogle \
-    GooglePackageInstaller \
-    GoogleFeedback \
-    GoogleServicesFramework \
-    MoseyApp \
-    NexusLauncherRelease \
-    SetupWizardPixelPrebuilt_cd1a \
-    StorageManagerGoogle \
-    WallpaperPickerGoogleRelease
-
-# PrebuiltGmsCore
-PRODUCT_PACKAGES += \
-    PrebuiltGmsCoreVic_AdsDynamite \
-    PrebuiltGmsCoreVic_CronetDynamite \
-    PrebuiltGmsCoreVic_DynamiteLoader \
-    PrebuiltGmsCoreVic_DynamiteModulesA \
-    PrebuiltGmsCoreVic_DynamiteModulesC \
-    PrebuiltGmsCoreVic_GoogleCertificates \
-    PrebuiltGmsCoreVic_MapsDynamite \
-    PrebuiltGmsCoreVic_MeasurementDynamite \
-    AndroidPlatformServices
-
-$(call inherit-product, vendor/gms/product/blobs/product_blobs.mk)
-$(call inherit-product, vendor/gms/system/blobs/system_blobs.mk)
-$(call inherit-product, vendor/gms/system_ext/blobs/system-ext_blobs.mk)
-EOF
-```
+Core/Pico GApps (`WITH_GMS ?= true`, `TARGET_USES_PICO_GAPPS := true`) is enabled by default in `lineage_coful.mk`. Apply the `vendor/gms/gms_pico.mk` heredoc above, then:
 
 ```bash
 source build/envsetup.sh
 lunch lineage_coful-cp4a-userdebug
-mka evolution
+mka synk
 ```
 
 ### 2. Vanilla (no GApps)
@@ -304,7 +244,7 @@ export WITH_GMS=false
 source build/envsetup.sh
 lunch lineage_coful-cp4a-userdebug
 mka installclean
-mka evolution
+mka synk
 ```
 
 ### 3. microG + Aurora Store (no F-Droid)
@@ -340,18 +280,8 @@ export TARGET_UNOFFICIAL_BUILD_ID=MicroG
 source build/envsetup.sh
 lunch lineage_coful-cp4a-userdebug
 mka installclean
-mka evolution
+mka synk
 ```
-
-## Verified Status
-
-- [x] First compilation verified on `evox-17-qpr2`
-- [x] First boot & SELinux `Enforcing`
-- [x] RIL / Baseband / LTE & VoLTE / IMS
-- [x] Wi-Fi (2.4 / 5 GHz)
-- [x] Bluetooth & Audio / Dolby Atmos
-- [x] Moto Camera 4 & Hardware Media C2
-- [x] Fingerprint (Chipone), Sensors, FM Radio & MotoActions
 
 ## Known Issues
 

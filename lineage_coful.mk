@@ -16,10 +16,11 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
 WITH_ADB_INSECURE := true
 endif
 
-# Evolution X 12.6 (cnb-q2 / Android 17 QPR2)
-EVO_BUILD_TYPE := Unofficial
+# Synkaeon 1.0 (cnb / Android 17 QPR2 / CP4A)
+SYNK_BUILD_TYPE := Unofficial
 TARGET_USES_PICO_GAPPS := true
 TARGET_EXCLUDES_AUDIOFX := true
+TARGET_SUPPORTS_QUICK_TAP := false
 TARGET_SCREEN_WIDTH := 1080
 TARGET_SCREEN_HEIGHT := 2400
 
