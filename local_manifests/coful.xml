@@ -3,8 +3,28 @@
   <!-- Remotes -->
   <remote name="gitlab" fetch="https://gitlab.com" />
 
+  <!-- Remove Xiaomi sapphire device, vendor, kernel, and SM6225 HAL repos from snippets/sapphire.xml
+       (KEEPING sapphire-sm6225 Launcher3, vendor/lineage, hardware/qcom-caf/common, and vendor/gapps) -->
+  <remove-project name="saroj-nokia/device_xiaomi_sapphire" />
+  <remove-project name="sapphire-sm6225/device_xiaomi_sepolicy" />
+  <remove-project name="saroj-nokia/vendor_xiaomi_sapphire" />
+  <remove-project name="LineageOS/android_hardware_xiaomi" />
+  <remove-project name="sapphire-sm6225/device_xiaomi_miuicamera-sapphire" />
+  <remove-project name="sapphire-sm6225/vendor_xiaomi_miuicamera-sapphire" />
+  <remove-project name="saroj-nokia/kernel_xiaomi_sapphire" />
+  <remove-project name="saroj-nokia/kernel_xiaomi_sapphire-modules" />
+  <remove-project name="saroj-nokia/kernel_xiaomi_sapphire-devicetrees" />
+  <remove-project name="sapphire-sm6225/device_qcom_sepolicy_vndr" />
+  <remove-project name="sapphire-sm6225/vendor_qcom_opensource_agm" />
+  <remove-project name="sapphire-sm6225/vendor_qcom_opensource_arpal-lx" />
+  <remove-project name="sapphire-sm6225/hardware_qcom_audio" />
+  <remove-project name="sapphire-sm6225/vendor_qcom_opensource_data-ipa-cfg-mgr" />
+  <remove-project name="sapphire-sm6225/vendor_qcom_opensource_dataipa" />
+  <remove-project name="sapphire-sm6225/hardware_qcom_display" />
+  <remove-project name="sapphire-sm6225/hardware_qcom_media" />
+
   <!-- Device Tree & Proprietary Vendor Tree -->
-  <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="lineage-24.0" />
+  <project name="Gamehacker271/android_device_motorola_coful" path="device/motorola/coful" remote="github" revision="angel-17" />
   <project name="Gamehacker271/proprietary_vendor_motorola_coful" path="vendor/motorola/coful" remote="github" revision="lineage-24.0" />
   <project name="Gamehacker271/vendor_motorola_motcamera" path="vendor/motorola/motcamera" remote="gitlab" revision="lineage-21" />
 

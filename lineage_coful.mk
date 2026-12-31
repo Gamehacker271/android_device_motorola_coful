@@ -24,6 +24,13 @@ endif
 
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+# AngelOS bundled MindTheGapps (vendor/gapps); disable with WITH_GAPPS=false
+ifneq ($(WITH_GAPPS),false)
+ifneq ($(WITH_COFUL_MICROG),true)
+$(call inherit-product-if-exists, vendor/gapps/arm64/arm64-vendor.mk)
+endif
+endif
+
 PRODUCT_NAME := lineage_coful
 PRODUCT_DEVICE := coful
 PRODUCT_MANUFACTURER := motorola
