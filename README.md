@@ -6,63 +6,6 @@
 
 Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `mt6768`), adapted from `lineage-22.2` for **BaikalOS 15.0** (`15.0`) and verified against stock firmware `motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys` (`VENDOR_SECURITY_PATCH := 2023-12-01`).
 
-## Available Branches
-
-| Android | ROM | Device Tree Branch | Vendor Tree Branch |
-|---|---|---|---|
-| Android 13 | LineageOS 20.0 | [`lineage-20`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-20) | `lineage-20` |
-| Android 13 | crDroid 9 | [`crdroid-9`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/crdroid-9) | `lineage-20` |
-| Android 13 | AlphaDroid 1.x (`alpha-13`) | [`alphadroid-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/alphadroid-13) | `lineage-20` |
-| Android 13 | AICP 18.0 (`t13.0`) | [`aicp-18`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/aicp-18) | `lineage-20` |
-| Android 13 | BaikalOS 13.0 (`13.0`) | [`baikalos-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/baikalos-13) | `lineage-20` |
-| Android 13 | LeafOS 2.0 (`leaf-2.0`) | [`leafos-2.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/leafos-2.0) | `lineage-20` |
-| Android 13 | LMODroid 4.0 (`thirteen`) | [`lmodroid-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lmodroid-13) | `lineage-20` |
-| Android 13 | LineageOS-UL 20.0 (`lineage-20.0`) | [`lineage-ul-20`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-ul-20) | `lineage-20` |
-| Android 13 | ForkLineageOS 20.0 (`lineage-20.0`) | [`forklineage-20`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/forklineage-20) | `lineage-20` |
-| Android 13 | Havoc-OS 6.x (`thirteen`) | [`havoc-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/havoc-13) | `lineage-20` |
-| Android 13 | SparkOS 13 (`pyro`) | [`spark-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/spark-13) | `lineage-20` |
-| Android 13 | /e/OS (`v1-t`) | [`eos-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/eos-13) | `lineage-20` |
-| Android 13 | iodéOS 4 (`v4-staging`) | [`iode-4`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/iode-4) | `lineage-20` |
-| Android 14 | LineageOS 21.0 | [`lineage-21`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-21) | `lineage-21` |
-| Android 14 | Evolution X 9.x (`udc`) | [`evox-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-14) | `lineage-21` |
-| Android 14 | crDroid 10 (`14.0`) | [`crdroid-10`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/crdroid-10) | `lineage-21` |
-| Android 14 | AlphaDroid 2.x (`alpha-14`) | [`alphadroid-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/alphadroid-14) | `lineage-21` |
-| Android 14 | RisingOS 14 (`fourteen`) | [`rising-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/rising-14) | `lineage-21` |
-| Android 14 | AICP 19.0 (`u14.0`) | [`aicp-19`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/aicp-19) | `lineage-21` |
-| Android 14 | LeafOS 3.2 (`leaf-3.2`) | [`leafos-3.2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/leafos-3.2) | `lineage-21` |
-| Android 14 | LMODroid 5.0 (`fourteen`) | [`lmodroid-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lmodroid-14) | `lineage-21` |
-| Android 14 | LineageOS-UL 21.0 (`lineage-21.0`) | [`lineage-ul-21`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-ul-21) | `lineage-21` |
-| Android 14 | /e/OS U (`v1-u`) | [`eos-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/eos-14) | `lineage-21` |
-| Android 14 | iodéOS 5 (`v5-staging`) | [`iode-5`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/iode-5) | `lineage-21` |
-| Android 14 | EverestOS 14 (`14`) | [`everest-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/everest-14) | `lineage-21` |
-| Android 14 | OrionOS 14 (`14.0`) | [`orion-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/orion-14) | `lineage-21` |
-| Android 14 | ProjectSakura 14 (`14`) | [`sakura-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/sakura-14) | `lineage-21` |
-| Android 14 | BlackIron 4.9 (`u14_QPR3`) | [`blackiron-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/blackiron-14) | `lineage-21` |
-| Android 14 | WitAqua 1.0 (`14`) | [`witaqua-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/witaqua-14) | `lineage-21` |
-| Android 14 QPR2 | PixelBuilds 14 (`unity`) | [`pixelbuilds-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/pixelbuilds-14) | `lineage-21` |
-| Android 15 | LineageOS 22.2 | [`lineage-22.2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-22.2) | `lineage-22.2` |
-| Android 15 | Project Infinity-X 2.9 | [`infinityx-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-15) | `lineage-22.2` |
-| Android 15 | crDroid 11 (`15.0`) | [`crdroid-11`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/crdroid-11) | `lineage-22.2` |
-| Android 15 | Evolution X 10.x (`vic`) | [`evox-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-15) | `lineage-22.2` |
-| Android 15 | AlphaDroid 3.x (`alpha-15.2`) | [`alphadroid-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/alphadroid-15) | `lineage-22.2` |
-| Android 15 | DerpFest 15.2 (`15.2`) | [`derpfest-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/derpfest-15) | `lineage-22.2` |
-| Android 15 | WitAqua 2.x (`15.2`) | [`witaqua-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/witaqua-15) | `lineage-22.2` |
-| Android 15 | AxionAOSP 15 (`lineage-22.2`) | [`axion-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/axion-15) | `lineage-22.2` |
-| Android 15 | AICP 20.0 (`v15.0`) | [`aicp-20`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/aicp-20) | `lineage-22.2` |
-| Android 15 | BlackIron 15 (`v15_QPR2`) | [`blackiron-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/blackiron-15) | `lineage-22.2` |
-| Android 15 | SuperiorOS 15 (`fifteen-los`) | [`superior-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/superior-15) | `lineage-22.2` |
-| Android 15 | LMODroid 6.0 (`fifteen-qpr2`) | [`lmodroid-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lmodroid-15) | `lineage-22.2` |
-| Android 15 | BaikalOS 15.0 (`15.0`) | [`baikalos-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/baikalos-15) | `lineage-22.2` |
-| Android 15 | ProjectSakura 15 (`15`) | [`sakura-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/sakura-15) | `lineage-22.2` |
-| Android 15 | MistOS 15 (`vic`) | [`mistos-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/mistos-15) | `lineage-22.2` |
-| Android 15 | iodéOS 6 (`v6-staging`) | [`iode-6`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/iode-6) | `lineage-22.2` |
-| Android 15 | /e/OS A15 (`a15`) | [`eos-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/eos-15) | `lineage-22.2` |
-| Android 16 | LineageOS 23.2 | [`lineage-23.2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-23.2) | `lineage-23.2` |
-| Android 16 | Project Infinity-X 3.12 | [`infinityx-16`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-16) | `lineage-23.2` |
-| Android 17 | LineageOS 24.0 | [`lineage-24.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-24.0) | `lineage-24.0` |
-| Android 17 QPR2 | Evolution X 12.6 (`cnb-q2`) | [`evox-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-17-qpr2) | `lineage-24.0` |
-| Android 17 QPR2 | PixelOS 17.2 (`seventeen-qpr2`) | [`pixelos-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/pixelos-17-qpr2) | `lineage-24.0` |
-
 ## Device Specifications
 
 | Component | Details |
@@ -76,17 +19,6 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | Kernel | Linux `4.19.191` with EROFS + BakaSU / KernelSU |
 | Security / TEE | Trustonic TEE (`vendor.trustonic.tee@1.1-service`), Keymaster 4.1, Gatekeeper 1.0, FBEv2 + Metadata Encryption (`md_udc`) |
 | First API Level | Android 11 (SDK 30), Stock Vendor VNDK 31 (`2023-12-01`) |
-
-## Companion Repositories
-
-| Component | Repository | Branch |
-|---|---|---|
-| Proprietary Vendor | [`Gamehacker271/proprietary_vendor_motorola_coful`](https://github.com/Gamehacker271/proprietary_vendor_motorola_coful) | `lineage-22.2` |
-| Stock Moto Camera 4 (Git LFS) | [`Gamehacker271/vendor_motorola_motcamera`](https://gitlab.com/Gamehacker271/vendor_motorola_motcamera) | `lineage-21` |
-| Custom Kernel | [`Gamehacker271/android_kernel_motorola_coful`](https://github.com/Gamehacker271/android_kernel_motorola_coful) | `main` |
-| LineageOS MediaTek Hardware | [`LineageOS/android_hardware_mediatek`](https://github.com/LineageOS/android_hardware_mediatek) | `lineage-22.2` |
-| LineageOS MediaTek SEPolicy | [`LineageOS/android_device_mediatek_sepolicy_vndr`](https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr) | `lineage-22.2` |
-| LineageOS Motorola Hardware | [`LineageOS/android_hardware_motorola`](https://github.com/LineageOS/android_hardware_motorola) | `lineage-22.2` |
 
 ## Build Instructions (`baikalos-15`)
 
