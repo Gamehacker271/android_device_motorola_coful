@@ -8,22 +8,6 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 
 > **Status:** Initial PixelOS 17.2 (`seventeen-qpr2` / Android 17 QPR2) bring-up branch adapted from verified `lineage-24.0`.
 
-## Available Branches
-
-| Android | ROM | Device Tree Branch | Vendor Tree Branch |
-|---|---|---|---|
-| Android 13 | LineageOS 20.0 | [`lineage-20`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-20) | `lineage-20` |
-| Android 13 | crDroid 9 | [`crdroid-9`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/crdroid-9) | `lineage-20` |
-| Android 14 | LineageOS 21.0 | [`lineage-21`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-21) | `lineage-21` |
-| Android 14 | Evolution X 9.x (`udc`) | [`evox-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-14) | `lineage-21` |
-| Android 15 | LineageOS 22.2 | [`lineage-22.2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-22.2) | `lineage-22.2` |
-| Android 15 | Project Infinity-X 2.9 | [`infinityx-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-15) | `lineage-22.2` |
-| Android 16 | LineageOS 23.2 | [`lineage-23.2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-23.2) | `lineage-23.2` |
-| Android 16 | Project Infinity-X 3.12 | [`infinityx-16`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-16) | `lineage-23.2` |
-| Android 17 | LineageOS 24.0 | [`lineage-24.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-24.0) | `lineage-24.0` |
-| Android 17 QPR2 | Evolution X 12.6 (`cnb-q2`) | [`evox-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-17-qpr2) | `lineage-24.0` |
-| Android 17 QPR2 | PixelOS 17.2 (`seventeen-qpr2`) | [`pixelos-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/pixelos-17-qpr2) | `lineage-24.0` |
-
 ## Device Specifications
 
 | Component | Details |
@@ -37,17 +21,6 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | Kernel | Linux `4.19.191` with EROFS + BakaSU / KernelSU |
 | Security / TEE | Trustonic TEE (`vendor.trustonic.tee@1.1-service`), Keymaster 4.1, Gatekeeper 1.0, FBEv2 + Metadata Encryption (`md_udc`) |
 | First API Level | Android 11 (SDK 30), Stock Vendor VNDK 31 (`2023-12-01`) |
-
-## Companion Repositories
-
-| Component | Repository | Branch |
-|---|---|---|
-| Proprietary Vendor | [`Gamehacker271/proprietary_vendor_motorola_coful`](https://github.com/Gamehacker271/proprietary_vendor_motorola_coful) | `lineage-24.0` |
-| Stock Moto Camera 4 (Git LFS) | [`Gamehacker271/vendor_motorola_motcamera`](https://gitlab.com/Gamehacker271/vendor_motorola_motcamera) | `lineage-21` |
-| Custom Kernel | [`Gamehacker271/android_kernel_motorola_coful`](https://github.com/Gamehacker271/android_kernel_motorola_coful) | `main` |
-| LineageOS MediaTek Hardware | [`LineageOS/android_hardware_mediatek`](https://github.com/LineageOS/android_hardware_mediatek) | `lineage-24.0` |
-| LineageOS MediaTek SEPolicy | [`LineageOS/android_device_mediatek_sepolicy_vndr`](https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr) | `lineage-24.0` |
-| PixelOS Motorola Hardware | [`PixelOS-AOSP/android_hardware_motorola`](https://github.com/PixelOS-AOSP/android_hardware_motorola) | `seventeen-qpr2` |
 
 ## Build Instructions (`pixelos-17-qpr2`)
 
