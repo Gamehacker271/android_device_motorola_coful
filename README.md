@@ -6,33 +6,6 @@
 
 Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `mt6768`), adapted from `lineage-20` for **LMODroid 4.0** (`thirteen`) and verified against stock firmware `motorola/coful_g/coful:12/S3RWBS32.125-29-2-4-3/3c754f:user/release-keys` (`VENDOR_SECURITY_PATCH := 2023-12-01`).
 
-## Available Branches
-
-| Android | ROM | Device Tree Branch | Vendor Tree Branch |
-|---|---|---|---|
-| Android 13 | LineageOS 20.0 | [`lineage-20`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-20) | `lineage-20` |
-| Android 13 | crDroid 9 | [`crdroid-9`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/crdroid-9) | `lineage-20` |
-| Android 13 | AlphaDroid 1.x (`alpha-13`) | [`alphadroid-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/alphadroid-13) | `lineage-20` |
-| Android 13 | AICP 18.0 (`t13.0`) | [`aicp-18`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/aicp-18) | `lineage-20` |
-| Android 13 | BaikalOS 13.0 (`13.0`) | [`baikalos-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/baikalos-13) | `lineage-20` |
-| Android 13 | LeafOS 2.0 (`leaf-2.0`) | [`leafos-2.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/leafos-2.0) | `lineage-20` |
-| Android 13 | LMODroid 4.0 (`thirteen`) | [`lmodroid-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lmodroid-13) | `lineage-20` |
-| Android 13 | LineageOS-UL 20.0 (`lineage-20.0`) | [`lineage-ul-20`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-ul-20) | `lineage-20` |
-| Android 13 | ForkLineageOS 20.0 (`lineage-20.0`) | [`forklineage-20`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/forklineage-20) | `lineage-20` |
-| Android 13 | Havoc-OS 6.x (`thirteen`) | [`havoc-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/havoc-13) | `lineage-20` |
-| Android 13 | SparkOS 13 (`pyro`) | [`spark-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/spark-13) | `lineage-20` |
-| Android 13 | /e/OS (`v1-t`) | [`eos-13`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/eos-13) | `lineage-20` |
-| Android 13 | iodéOS 4 (`v4-staging`) | [`iode-4`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/iode-4) | `lineage-20` |
-| Android 14 | LineageOS 21.0 | [`lineage-21`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-21) | `lineage-21` |
-| Android 14 | Evolution X 9.x (`udc`) | [`evox-14`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-14) | `lineage-21` |
-| Android 15 | LineageOS 22.2 | [`lineage-22.2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-22.2) | `lineage-22.2` |
-| Android 15 | Project Infinity-X 2.9 | [`infinityx-15`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-15) | `lineage-22.2` |
-| Android 16 | LineageOS 23.2 | [`lineage-23.2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-23.2) | `lineage-23.2` |
-| Android 16 | Project Infinity-X 3.12 | [`infinityx-16`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/infinityx-16) | `lineage-23.2` |
-| Android 17 | LineageOS 24.0 | [`lineage-24.0`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/lineage-24.0) | `lineage-24.0` |
-| Android 17 QPR2 | Evolution X 12.6 (`cnb-q2`) | [`evox-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/evox-17-qpr2) | `lineage-24.0` |
-| Android 17 QPR2 | PixelOS 17.2 (`seventeen-qpr2`) | [`pixelos-17-qpr2`](https://github.com/Gamehacker271/android_device_motorola_coful/tree/pixelos-17-qpr2) | `lineage-24.0` |
-
 ## Device Specifications
 
 | Component | Details |
@@ -46,17 +19,6 @@ Device tree for **Motorola Moto G31** (`coful` / `cofud`, MediaTek Helio G85 / `
 | Kernel | Linux `4.19.191` with EROFS + BakaSU / KernelSU |
 | Security / TEE | Trustonic TEE (`vendor.trustonic.tee@1.1-service`), Keymaster 4.1, Gatekeeper 1.0, FBEv2 + Metadata Encryption (`md_udc`) |
 | First API Level | Android 11 (SDK 30), Stock Vendor VNDK 31 (`2023-12-01`) |
-
-## Companion Repositories
-
-| Component | Repository | Branch |
-|---|---|---|
-| Proprietary Vendor | [`Gamehacker271/proprietary_vendor_motorola_coful`](https://github.com/Gamehacker271/proprietary_vendor_motorola_coful) | `lineage-20` |
-| Stock Moto Camera 4 (Git LFS) | [`Gamehacker271/vendor_motorola_motcamera`](https://gitlab.com/Gamehacker271/vendor_motorola_motcamera) | `lineage-20` |
-| Custom Kernel | [`Gamehacker271/android_kernel_motorola_coful`](https://github.com/Gamehacker271/android_kernel_motorola_coful) | `main` |
-| LineageOS MediaTek Hardware | [`LineageOS/android_hardware_mediatek`](https://github.com/LineageOS/android_hardware_mediatek) | `lineage-20` |
-| LineageOS MediaTek SEPolicy | [`LineageOS/android_device_mediatek_sepolicy_vndr`](https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr) | `lineage-20` |
-| LineageOS Motorola Hardware | [`LineageOS/android_hardware_motorola`](https://github.com/LineageOS/android_hardware_motorola) | `lineage-20` |
 
 ## Build Instructions (`lmodroid-13`)
 
