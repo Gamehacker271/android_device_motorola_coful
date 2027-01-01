@@ -17,12 +17,16 @@ WITH_ADB_INSECURE := true
 endif
 
 # Synkaeon 1.0 (cnb / Android 17 QPR2 / CP4A)
-SYNK_BUILD_TYPE := Unofficial
+SYNK_BUILD_TYPE := Official
 TARGET_USES_PICO_GAPPS := true
 TARGET_EXCLUDES_AUDIOFX := true
 TARGET_SUPPORTS_QUICK_TAP := false
 TARGET_SCREEN_WIDTH := 1080
 TARGET_SCREEN_HEIGHT := 2400
+
+# Official maintainer overlay
+PRODUCT_PACKAGES += \
+    SettingsOverlayCoful
 
 # Inherit some common Lineage stuff.
 # Default GApps / Core GApps configuration
